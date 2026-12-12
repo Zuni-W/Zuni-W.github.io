@@ -1,0 +1,6 @@
+/* Keep the original Stellar blog, with a clear path back to academic life. */
+.menu.dis-select{flex-wrap:wrap;gap:2px}
+.menu.dis-select .nav-item{font-size:11px;padding:6px 8px}
+.menu.dis-select .nav-item:first-child{color:#7c303f}
+@media(prefers-color-scheme:dark){.menu.dis-select .nav-item:first-child{color:#e8a7ae}}
+@media(max-width:480px){.menu.dis-select .nav-item{font-size:12px;padding:6px 9px}}

@@ -1,0 +1,108 @@
+<h2>End_of_Programming</h2>
+<p class="muted">这一题在看板上只有署名，没有留下文字记录。</p>
+<h2>babySPN revenge</h2>
+<p class="fragment">C 方案</p>
+<pre><code class="language-c">int  sBox[256] = {
+        0xee, 0xed, 0xeb, 0xe0, 0xe2, 0xe1, 0xe4, 0xef, 0xe7, 0xea, 0xe8, 0xe5, 0xe9, 0xec, 0xe3, 0xe6,
+        0xde, 0xdd, 0xdb, 0xd0, 0xd2, 0xd1, 0xd4, 0xdf, 0xd7, 0xda, 0xd8, 0xd5, 0xd9, 0xdc, 0xd3, 0xd6,
+        0xbe, 0xbd, 0xbb, 0xb0, 0xb2, 0xb1, 0xb4, 0xbf, 0xb7, 0xba, 0xb8, 0xb5, 0xb9, 0xbc, 0xb3, 0xb6,
+        0x0e, 0x0d, 0x0b, 0x00, 0x02, 0x01, 0x04, 0x0f, 0x07, 0x0a, 0x08, 0x05, 0x09, 0x0c, 0x03, 0x06,
+        0x2e, 0x2d, 0x2b, 0x20, 0x22, 0x21, 0x24, 0x2f, 0x27, 0x2a, 0x28, 0x25, 0x29, 0x2c, 0x23, 0x26,
+        0x1e, 0x1d, 0x1b, 0x10, 0x12, 0x11, 0x14, 0x1f, 0x17, 0x1a, 0x18, 0x15, 0x19, 0x1c, 0x13, 0x16,
+        0x4e, 0x4d, 0x4b, 0x40, 0x42, 0x41, 0x44, 0x4f, 0x47, 0x4a, 0x48, 0x45, 0x49, 0x4c, 0x43, 0x46,
+        0xfe, 0xfd, 0xfb, 0xf0, 0xf2, 0xf1, 0xf4, 0xff, 0xf7, 0xfa, 0xf8, 0xf5, 0xf9, 0xfc, 0xf3, 0xf6,
+        0x7e, 0x7d, 0x7b, 0x70, 0x72, 0x71, 0x74, 0x7f, 0x77, 0x7a, 0x78, 0x75, 0x79, 0x7c, 0x73, 0x76,
+        0xae, 0xad, 0xab, 0xa0, 0xa2, 0xa1, 0xa4, 0xaf, 0xa7, 0xaa, 0xa8, 0xa5, 0xa9, 0xac, 0xa3, 0xa6,
+        0x8e, 0x8d, 0x8b, 0x80, 0x82, 0x81, 0x84, 0x8f, 0x87, 0x8a, 0x88, 0x85, 0x89, 0x8c, 0x83, 0x86,
+        0x5e, 0x5d, 0x5b, 0x50, 0x52, 0x51, 0x54, 0x5f, 0x57, 0x5a, 0x58, 0x55, 0x59, 0x5c, 0x53, 0x56,
+        0x9e, 0x9d, 0x9b, 0x90, 0x92, 0x91, 0x94, 0x9f, 0x97, 0x9a, 0x98, 0x95, 0x99, 0x9c, 0x93, 0x96,
+        0xce, 0xcd, 0xcb, 0xc0, 0xc2, 0xc1, 0xc4, 0xcf, 0xc7, 0xca, 0xc8, 0xc5, 0xc9, 0xcc, 0xc3, 0xc6,
+        0x3e, 0x3d, 0x3b, 0x30, 0x32, 0x31, 0x34, 0x3f, 0x37, 0x3a, 0x38, 0x35, 0x39, 0x3c, 0x33, 0x36,
+        0x6e, 0x6d, 0x6b, 0x60, 0x62, 0x61, 0x64, 0x6f, 0x67, 0x6a, 0x68, 0x65, 0x69, 0x6c, 0x63, 0x66
+};
+
+int P1[256]={0};
+int P2[256]={0};
+int P[16]={1, 5, 9, 13, 2, 6, 10, 14, 3, 7, 11, 15, 4, 8, 12, 16};
+
+int get_P1()
+{
+    for(int i=0;i&lt;256;i++)
+    {
+        for(int j=0;j&lt;8;j++)
+        {
+            int m=1&lt;&lt;j;
+            if(m&amp;i)
+            {
+                P1[i]|=1&lt;&lt;(16-P[7-j]);
+            }
+
+        }
+    }
+}
+
+int get_P2()
+{
+    for(int i=0;i&lt;256;i++)
+    {
+        for(int j=0;j&lt;8;j++)
+        {
+            int m=1&lt;&lt;j;
+            if(m&amp;i)
+            {
+                P2[i]|=1&lt;&lt;(16-P[15-j]);
+            }
+
+        }
+    }
+}
+
+unsigned short enc(unsigned short x,unsigned int k)
+{
+    short kt=k&gt;&gt;16;
+    for(int i=0;i&lt;4;i++)
+    {
+        kt=k&gt;&gt;(16-i*4);
+        x^=kt;
+        x=sBox[x&amp;255]|(sBox[x&gt;&gt;8]&lt;&lt;8);
+        x=P1[x&gt;&gt;8]|P2[x&amp;255];
+        
+    }
+    return x^k;
+}
+int ans[4]={
+    0x2181,
+0x71f6,
+0x71c1,
+0x7a87,
+};
+
+int main(int argc, char *argv[])
+{
+    get_P2();
+    get_P1();
+    
+    unsigned int k=0;
+    for(k=1;k!=0;k++)
+    {
+        //printf(&quot;%04x\n&quot;,
+        if (enc(8&lt;&lt;12,k)!=0x2181) continue;
+        if (enc(8&lt;&lt;8 ,k)!=0x71f6) continue;
+        if (enc(8&lt;&lt;4 ,k)!=0x71c1) continue;
+        if (enc(8&lt;&lt;0 ,k)!=0x7a87) continue;
+        printf(&quot;%08x\n&quot;,k);
+        //break;
+
+    }
+    
+    return 0;
+}</code></pre>
+<h2>can_you_guess_me</h2>
+<p class="fragment">构造这个格子</p>
+<figure><img src="/assets/ctf/l3hctf-2024/l3hctf-2024-01.png" alt="L3HCTF 2024 截图 1" loading="lazy" width="585" height="283"><figcaption>截图 1</figcaption></figure>
+<p>注意到<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>a</mi><mi>i</mi></msub><mo>&#x0003D;</mo><msub><mi>t</mi><mi>i</mi></msub><mi>x</mi><mo>&#x0002B;</mo><msub><mi>e</mi><mi>i</mi></msub></mrow></math></span>，在二维的情况下，可以消除出<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>t</mi><mn>0</mn></msub><msub><mi>a</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>t</mi><mn>1</mn></msub><msub><mi>a</mi><mn>0</mn></msub><mo>&#x0003D;</mo><msub><mi>t</mi><mn>0</mn></msub><msub><mi>e</mi><mn>1</mn></msub><mo>&#x02212;</mo><msub><mi>t</mi><mn>1</mn></msub><msub><mi>e</mi><mn>0</mn></msub></mrow></math></span>这种结构，位数在ET层次上，在多维下则是这个结构的线性组合，即存在<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02211;</mo><msub><mi>h</mi><mi>i</mi></msub><msub><mi>a</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mi>x</mi><mo>&#x02211;</mo><msub><mi>h</mi><mi>i</mi></msub><msub><mi>t</mi><mi>i</mi></msub><mo>&#x0002B;</mo><mo>&#x02211;</mo><msub><mi>h</mi><mi>i</mi></msub><msub><mi>e</mi><mi>i</mi></msub></mrow></math></span>,其中由于x很大，那么对于较小的ht,<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x02211;</mo><msub><mi>h</mi><mi>i</mi></msub><msub><mi>t</mi><mi>i</mi></msub></mrow></math></span>同时也较小的概率很小，我们可以认为高概率存在<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02211;</mo><msub><mi>h</mi><mi>i</mi></msub><msub><mi>t</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span>，于是这时我们可以使用恢复出来的<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mrow><mi>h</mi></mrow><mo stretchy="true">&#x02192;</mo></mover></mrow></math></span>作为t的一组约束求出他们之间的关系，约束越多，kernel就越单一；这里正好能跑出来四组短<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mover><mrow><mi>h</mi></mrow><mo stretchy="true">&#x02192;</mo></mover></mrow></math></span>，所以可以求出一组t的关系；</p>
+<p>再利用t本身都不大于T来LLL得到原来的t值</p>
+<p>接着往下做HNP就可以了。</p>
+<figure><img src="/assets/ctf/l3hctf-2024/l3hctf-2024-02.png" alt="L3HCTF 2024 截图 2" loading="lazy" width="692" height="317"><figcaption>截图 2</figcaption></figure>
+<figure><img src="/assets/ctf/l3hctf-2024/l3hctf-2024-03.png" alt="L3HCTF 2024 截图 3" loading="lazy" width="715" height="272"><figcaption>截图 3</figcaption></figure>
+<figure><img src="/assets/ctf/l3hctf-2024/l3hctf-2024-04.png" alt="L3HCTF 2024 截图 4" loading="lazy" width="705" height="378"><figcaption>截图 4</figcaption></figure>

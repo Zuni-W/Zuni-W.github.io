@@ -1,0 +1,234 @@
+<h2>bombe-Rejewski</h2>
+<p>考察了波兰人的成果。已知加密模型是一组映射f(m,k)=c，其中m,c是一个字母，k是一个随加密位置变化的密钥，我们假定初始密钥确定，那么每个不同pos的key是唯一可确定的，这时我们用当前加密位置与初始密钥的位置偏移pos替代k，加密结构改写为<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mrow><mi>p</mi><mi>o</mi><mi>s</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>c</mi></mrow></math></span>。</p>
+<p>由enigma结构，若<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mrow><mi>p</mi><mi>o</mi><mi>s</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>c</mi></mrow></math></span>，则<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mrow><mi>p</mi><mi>o</mi><mi>s</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>m</mi></mrow></math></span>，而德军曾要求，对于每个临时密钥需要输入两次，即假设该次临时密钥为ABC，则消息前6个字母是日密钥加密的ABCABC，假设加密后为UVWXYZ，则有<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>F</mi><mrow><mi>p</mi><mi>o</mi><mi>s</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>U</mi><mo>&#x0002C;</mo><msub><mi>F</mi><mrow><mi>p</mi><mi>o</mi><mi>s</mi><mo>&#x0002B;</mo><mn>3</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>A</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>X</mi></mrow></math></span></p>
+<p>那么定义</p>
+<p><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><msubsup><mi>F</mi><mrow><mi>p</mi><mi>o</mi><mi>s</mi></mrow><mrow><mn>3</mn><mo>&#x0002C;</mo><mi>p</mi><mi>l</mi><mi>u</mi><mi>g</mi></mrow></msubsup><mo stretchy="false">&#x00028;</mo><mi>U</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>F</mi><mrow><mi>p</mi><mi>o</mi><mi>s</mi><mo>&#x0002B;</mo><mn>3</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><msub><mi>F</mi><mrow><mi>p</mi><mi>o</mi><mi>s</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>U</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>X</mi></mrow></math></span></p>
+<p>于是我们可以得到<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><msubsup><mi>F</mi><mrow><mi>p</mi><mi>o</mi><mi>s</mi></mrow><mrow><mn>3</mn><mo>&#x0002C;</mo><mi>p</mi><mi>l</mi><mi>u</mi><mi>g</mi></mrow></msubsup></mrow></math></span>的映射表。</p>
+<p>需要注意的是，由于是在插了插线板的机器上运行，这里的<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><msubsup><mi>F</mi><mrow><mi>p</mi><mi>o</mi><mi>s</mi></mrow><mrow><mn>3</mn><mo>&#x0002C;</mo><mi>p</mi><mi>l</mi><mi>u</mi><mi>g</mi></mrow></msubsup></mrow></math></span>映射受插线板影响，并不能直接拿来用，但注意到插线板只是做了一次字母替换，即可能存在pos处加密A时实际链路是A-plug-&gt;D-rotors-&gt;E-plug-&gt;U，pos+3处加密A时实际链路是A-plug-&gt;D-rotors-&gt;F-plug-&gt;X，于是存在对应的一个<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><msubsup><mi>F</mi><mrow><mi>p</mi><mi>o</mi><mi>s</mi></mrow><mrow><mn>3</mn><mo>&#x0002C;</mo><mi>n</mi><mi>o</mi><mi>p</mi><mi>l</mi><mi>u</mi><mi>g</mi></mrow></msubsup><mo stretchy="false">&#x00028;</mo><mi>E</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>F</mi></mrow></math></span></p>
+<p>记插线板置换为P，有P(P(x))=x恒成立,于是有<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mo>&#x0003D;</mo><mi>D</mi><msubsup><mi>F</mi><mrow><mi>p</mi><mi>o</mi><mi>s</mi></mrow><mrow><mn>3</mn><mo>&#x0002C;</mo><mi>p</mi><mi>l</mi><mi>u</mi><mi>g</mi></mrow></msubsup><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>D</mi><msubsup><mi>F</mi><mrow><mi>p</mi><mi>o</mi><mi>s</mi></mrow><mrow><mn>3</mn><mo>&#x0002C;</mo><mi>n</mi><mi>o</mi><mi>p</mi><mi>l</mi><mi>u</mi><mi>g</mi></mrow></msubsup><mo stretchy="false">&#x00028;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>m</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></span></p>
+<p>这个结构说明plug与否的情况是共轭的，共轭不改变轮换长度，所以我们可以按轮换情况进行分类。</p>
+<p>通过预处理所有pos下的轮换情况，我们最终发现对于大部分的pos，轮换情况都是唯一固定的，于是可以通过反查找到开始的pos，进而恢复出对应日密钥，最终拿到flag。</p>
+<details class="attachment"><summary>附件 expR.py</summary><pre><code class="language-python">from pyenigma import *
+import pyenigma
+from myenigma import myReflector,myrotor1,myrotor2,myrotor3
+from itertools import product
+from pwn import *
+from string import ascii_uppercase
+myEnigma=pyenigma.enigma.Enigma(myReflector,myrotor1,myrotor2,myrotor3,&quot;AAA&quot;)
+cycle=26**3
+F=[{} for i in range(cycle)]
+for i in ascii_uppercase:
+    ss=myEnigma.encipher(i*cycle)
+    for j in range(cycle):
+        F[j][i]=ss[j]
+
+G=[{} for i in range(cycle)]
+for i in range(cycle):
+    for j in ascii_uppercase:
+        G[i][j]=F[(i+3)%(cycle)][F[i][j]]
+    As=set(ascii_uppercase)
+    li=[]
+    while len(As):
+        st=As.pop()
+        As.add(st)
+        count=0
+        while st in As:
+            As.remove(st)
+            st=G[i][st]
+            count+=1
+        li.append(count)
+    G[i][&quot;all&quot;]=tuple(sorted(li))
+
+
+K={}
+for i in range(cycle):
+    f=G[i][&quot;all&quot;],G[(i+1)%(cycle)][&quot;all&quot;],G[(i+2)%(cycle)][&quot;all&quot;]
+    if f not in K:
+        K[f]=set()
+    K[f].add(i)
+
+
+p=remote(&quot;127.0.0.1&quot;,10001)
+p.recvline()
+p.sendline(&quot;&quot;)
+p.recvline()
+for i in range(20):
+    d1,d2,d3={},{},{}
+    s=p.recvuntil(b&quot;now&quot;)[:-3].decode()
+    (p.recvuntil(b&quot;[-] &quot;))
+    for ctx in s.split():
+        d1[ctx[0]]=ctx[3]
+        d2[ctx[1]]=ctx[4]
+        d3[ctx[2]]=ctx[5]
+    d=[d1,d2,d3]
+    ans=[]
+    for dt in d:
+        As=set(ascii_uppercase)
+        li=[]
+        while len(As):
+            st=As.pop()
+            As.add(st)
+            count=0
+            while st in As:
+                As.remove(st)
+                st=dt[st]
+                count+=1
+            li.append(count)
+        ans.append(tuple(sorted(li)))
+    for i in K[tuple(ans)]:
+        ans=chr(65+(i%26))+chr(65+((i//26)%26))+chr(i//(26**2)+65)
+    p.sendline(ans)
+
+p.interactive()</code></pre></details>
+<h2>Bombe-crib</h2>
+<p>本题简单，使用的是enigma机不会加密出自身这一事实，仿造了一个同明文不同密钥的真实环境，通过恢复crib位置以进行接下来的密钥恢复（但密钥恢复这个点网上工具已经很成熟了，就不考了）</p>
+<p>可以参考网上大部分enigma的视频。</p>
+<details class="attachment"><summary>附件 expcrib.py</summary><pre><code class="language-python">from pyenigma import *
+import pyenigma
+from myenigma import myReflector,myrotor1,myrotor2,myrotor3
+from itertools import product
+from pwn import *
+from string import ascii_uppercase
+
+
+key=&quot;WETTERBERICHT&quot;
+def check(tofind,ref):
+    ans=set()
+    for i in range(len(ref)-len(tofind)+1):
+        if all([x!=y for x,y in zip(tofind,ref[i:])]):
+            ans.add(i)
+    return ans
+
+
+p=remote(&quot;127.0.0.1&quot;,10002)
+p.recvline()
+p.sendline(&quot;&quot;)
+p.recvline()
+
+
+
+
+for i in range(10):
+    s=p.recvuntil(b&quot;now&quot;)[:-3].decode()
+    (p.recvuntil(b&quot;[-] &quot;))
+    ans=set(range(41))
+    for ref in s.split():
+        ans&amp;=check(key,ref)
+    ans=list(ans)[0]
+    p.sendline(str(ans).encode())
+    
+p.interactive()</code></pre></details>
+<h2>recover</h2>
+<details class="attachment"><summary>附件 recover_exp.sage</summary><pre><code>from recover import P,ciphertext
+from Crypto.Util.number import *                                          
+import string
+from itertools import *
+from hashlib import md5
+MD5=lambda x:md5(x).hexdigest()
+
+
+B=Matrix(Zmod(2),64,64)
+for i in range(64):
+    for j in P[i]:
+        B[i,j]=1
+
+A=[]
+for i in range(8):
+    A.append(B[8*i:8*i+8,8*i:8*i+8])
+
+
+
+fi=b&quot;\0\0\0\0\0\0fl&quot; 
+v1=vector(Zmod(2) ,[int(i) for i in ciphertext[:64]])
+f=v1-B^3*vector(Zmod(2),[int(i) for i in bin(bytes_to_long(b&quot;\0\0\0\0\0\0fl&quot;))[2:].zfill(64)])
+C=v1-B^3*vector(Zmod(2),[int(i) for i in bin(bytes_to_long(fi))[2:].zfill(64)]) 
+for i in range(0,len(ciphertext),64): 
+    v1=vector(Zmod(2),[int(i) for i in ciphertext[i:i+64]]) 
+    at=B^(-3)*(v1-C) 
+    fi+=long_to_bytes(int(&quot;&quot;.join([str(l) for l in at]),2))
+
+print(fi)
+
+count=0 
+secret=&quot;flag{&quot;+&quot;x&quot;*18+&quot;}&quot; 
+ans=[[]for i in range(8)] 
+for ck in range(8): 
+  t=3 
+  if secret[ck]!=&quot;x&quot; or ck==7: 
+    t-=1   
+  for i in (product(string.ascii_lowercase,repeat=t)): 
+    if ck==7: 
+      i=(*i,&quot;}&quot;) 
+    if secret[ck]!=&quot;x&quot;: 
+        i=(secret[ck],*i)   
+    k=[] 
+    for j in i: 
+        k.append(vector(Zmod(2),[int (l) for l in bin(bytes_to_long((j).encode()))[2:].zfill(8)])) 
+    if A[ck]^2*k[0]+A[ck]*k[1]+k[2]==f[ck*8:8*ck+8]: 
+        ans[ck].append(i) 
+        count+=1 
+                                                                          
+&quot;&quot;&quot;
+676it [00:00, 1633.55it/s]
+676it [00:00, 1611.89it/s]
+676it [00:00, 1617.31it/s]
+676it [00:00, 1718.79it/s]
+676it [00:00, 1731.97it/s]
+17576it [00:09, 1809.87it/s]
+17576it [00:09, 1811.05it/s]
+676it [00:00, 1815.46it/s]
+&quot;&quot;&quot;
+
+def dfs(times,k0,k1,k2): 
+    if times==8: 
+        #if (k0+k1+k2)==&#x27;flag{hardertorecoverkeys}&#x27;: 
+        #    print(MD5((k0+k1+k2).encode())) 
+        if MD5((k0+k1+k2).encode()).startswith(&#x27;3fe04&#x27;): 
+            print(k0+k1+k2) 
+        #if len(wordninja.split(k0+k1+k2))==5: 
+        #    print(wordninja.split(k0+k1+k2),MD5((k0+k1+k2).encode())) 
+        #    print((k0+k1+k2).encode()) 
+        return             
+    for j in ans[times]: 
+        dfs(times+1,k0+j[0],k1+j[1],k2+j[2]) 
+                                                                          
+dfs(0,&quot;&quot;,&quot;&quot;,&quot;&quot;)                                                           
+&quot;&quot;&quot;
+flag{yrpcepkbrkfwvvjxoi}
+flag{vxrceraocncwvenktf}
+flag{aapcnsabjcfwdznxpa}
+flag{gsrcxpnbtqcwnvfxxx}
+flag{ycrcxptopncwnvrkrl}
+flag{npxcxsnovlwwnzfkrk}
+flag{chrcxsnqmwcwnzfyoj}
+flag{hardertorecoverkey}#flag{harder to recover key}
+flag{rwzdxpnobbronvfkam}
+flag{gvxdxsdqytwonzbyak}
+flag{afpeesdbjgffvzbxph}
+flag{gczenstoldrfdzrkzc}
+flag{nfpexsnqnmffnzfypg}
+&quot;&quot;&quot;</code></pre></details>
+<h3>题目考点*</h3>
+<ol>
+<li>语义安全模型</li>
+<li>已知明文攻击</li>
+<li>线性分析分治</li>
+<li>概率论分析</li>
+<li>搜索剪枝</li>
+</ol>
+<h3>题目详细解题方法*</h3>
+<p>首先通过已知明文攻击，恢复出“flag”变量。</p>
+<h3>程序</h3>
+<figure><img src="/assets/ctf/nepctf-2023-enigma/nepctf-2023-enigma-01.png" alt="NepCTF 2023 恩尼格玛题 截图 1" loading="lazy" width="1158" height="735"><figcaption>截图 1</figcaption></figure>
+<p>结果</p>
+<figure><img src="/assets/ctf/nepctf-2023-enigma/nepctf-2023-enigma-02.png" alt="NepCTF 2023 恩尼格玛题 截图 2" loading="lazy" width="1266" height="180"><figcaption>截图 2</figcaption></figure>
+<p>与flag预期结构不同，有下划线和数字</p>
+<p>通读发现是flag，要求我们还原出一组可读的纯小写key，还给出了md5的首部。还原key。</p>
+<p>问题难度等价于搜索26^18,即使在信息量上可以确定一组结果，难度规约到26^10，难度也在47bits复杂度上，与爆破DES相当，所以需要考虑本身P的结构。注意到P可以被分块为主对角线上的八个8*8矩阵，也就意味着多次加密后也互不干扰，所以我们可以把爆破结构降到8组26^3，并选出合法解，具体代码如下：</p>
+<figure><img src="/assets/ctf/nepctf-2023-enigma/nepctf-2023-enigma-03.png" alt="NepCTF 2023 恩尼格玛题 截图 3" loading="lazy" width="1253" height="503"><figcaption>截图 3</figcaption></figure>
+<p>爆破用时如图</p>
+<figure><img src="/assets/ctf/nepctf-2023-enigma/nepctf-2023-enigma-04.png" alt="NepCTF 2023 恩尼格玛题 截图 4" loading="lazy" width="462" height="259"><figcaption>截图 4</figcaption></figure>
+<p>这时根据概率论，每组约有26^3/256约为70个解，困难度并没有下降。但注意到flag{}的结构，我们可以将前五组和最后一组降至2到3个解，这时爆破是可行的。</p>
+<p>由于给定了md5开头，可以用其用来过滤出合法解，代码如下：</p>
+<figure><img src="/assets/ctf/nepctf-2023-enigma/nepctf-2023-enigma-05.png" alt="NepCTF 2023 恩尼格玛题 截图 5" loading="lazy" width="915" height="371"><figcaption>截图 5</figcaption></figure>
+<figure><img src="/assets/ctf/nepctf-2023-enigma/nepctf-2023-enigma-06.png" alt="NepCTF 2023 恩尼格玛题 截图 6" loading="lazy" width="664" height="370"><figcaption>截图 6</figcaption></figure>

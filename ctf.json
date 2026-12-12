@@ -1,0 +1,404 @@
+{
+  "updated": "2026-12-11",
+  "span": "2020 — 2025",
+  "lead": "密码 / 逆向选手，2020 — 2025。",
+  "intro": [
+    "2020 年来到山东大学，参与 HASHTEAM 组建，主攻密码 / 逆向方向；后加入联合战队 Nepnep，曾任密码组负责人。",
+    "相比于赛场上的技术试炼，我更关注技术在前沿产业与教育的落地转化。21 年底在今高维密码做标准化梳理；22 年来到华为做芯片层面的逆向与密码分析，顺带在公司年赛为部门拿下 AI 题一血；23 年在保研本校后开始重回赛场，在强网杯 S7 靠密码与逆向拿到个人全国第 18 的成绩，同 Nepnep 进入线下赛，后转向密码硬件研究；24 年 WMCTF 最后一舞，带山东大学拿到 12 名的成绩退役，当年 CTFtime 团队全国排名第 10、全球第 167。现以顾问或发言人身份活跃在 HASHTEAM 幕后，希望还能为 CTF 或网络安全实践教育发挥一些余热。",
+    "在 CTF 的最后一题是恩尼格玛机，是我密码学的启蒙，密码分析的第一课，也是整个现代密码学的开端；而我冥冥之中也仍然在做密码机类似的东西，我依然相信，在这个依然是 enigma 的时代，总还有那么一条永不回头的线路，在等待我的发现。"
+  ],
+  "record_note": "TQLCTF 2022（署名 Wizard）名次没有留档，未列入上表。",
+  "results": [
+    {
+      "when": "2021.06",
+      "event": "第十四届全国大学生信息安全竞赛 · 创新实践能力赛半决赛",
+      "team": "HASH TEAM · 山东大学",
+      "detail": "团队赛",
+      "result": "二等奖"
+    },
+    {
+      "when": "2021.11",
+      "event": "L3HCTF 2021",
+      "team": "Nepnep",
+      "detail": "密码组负责人 · XCTF 第七届国际联赛分站赛 · 275 支队伍",
+      "result": "冠军",
+      "source": "CTFtime",
+      "url": "https://ctftime.org/event/1510/"
+    },
+    {
+      "when": "2021.11",
+      "event": "第四届广东强网杯 · 个人决赛",
+      "team": "个人赛",
+      "result": "第 10 名"
+    },
+    {
+      "when": "2022.02",
+      "event": "SUSCTF 2022",
+      "team": "Nepnep",
+      "detail": "署名 5 题 · Tanner（Misc），large case、Ez_Pager_Tiper、SpecialCurve3、lnverseProblem（Crypto）· 307 支队伍",
+      "result": "第 9 名",
+      "source": "CTFtime",
+      "url": "https://ctftime.org/event/1566/"
+    },
+    {
+      "when": "2022.06",
+      "event": "看雪·2022 KCTF 春季赛",
+      "team": "Nepnep",
+      "detail": "攻击方",
+      "result": "第 3 名",
+      "source": "战队荣誉榜",
+      "url": "https://nepnep.team/#glory"
+    },
+    {
+      "when": "2022.09",
+      "event": "第十五届全国大学生信息安全竞赛 · 创新实践能力赛",
+      "team": "HASH TEAM · 山东大学",
+      "detail": "全国总决赛 · HASH TEAM 总排名第 44",
+      "result": "全国二等奖",
+      "source": "官方公示",
+      "url": "http://www.ciscn.cn/announcement/view/276"
+    },
+    {
+      "when": "2023.01",
+      "event": "第六届华为 HWS 硬件安全冬令营",
+      "team": "",
+      "result": "第一名"
+    },
+    {
+      "when": "2023.03",
+      "event": "第七届 XCTF 国际网络攻防联赛总决赛",
+      "team": "Nepnep",
+      "detail": "署名 2 题 · tsa、Three（Crypto）",
+      "result": "二等奖",
+      "source": "战队荣誉榜",
+      "url": "https://nepnep.team/#glory"
+    },
+    {
+      "when": "2023.06",
+      "event": "SCTF 2023",
+      "team": "Nepnep",
+      "detail": "署名 2 题 · 全频带阻塞干扰（下）、Rango（Crypto）· 177 支队伍",
+      "result": "第 12 名",
+      "writeup": "sctf-2023",
+      "source": "CTFtime",
+      "url": "https://ctftime.org/event/2021/"
+    },
+    {
+      "when": "2023.08",
+      "event": "WMCTF 2023",
+      "team": "Nepnep",
+      "detail": "署名 2 题 · welcomesigner1、welcomesigner2（Crypto）· 30 支队伍",
+      "result": "第 6 名",
+      "writeup": "wmctf-2023",
+      "source": "CTFtime",
+      "url": "https://ctftime.org/event/2061/"
+    },
+    {
+      "when": "2023.10",
+      "event": "看雪·2023 KCTF 年度赛",
+      "team": "Nepnep",
+      "detail": "攻击方",
+      "result": "第 3 名",
+      "writeup": "kctf-2023-q2",
+      "source": "战队荣誉榜",
+      "url": "https://nepnep.team/#glory"
+    },
+    {
+      "when": "2023.12",
+      "event": "第七届“强网杯”全国网络安全挑战赛 · 线上赛",
+      "team": "个人赛",
+      "detail": "完成大部分密码题，并协助部分逆向题",
+      "result": "个人全国第 18 名",
+      "writeup": "qwb7-online"
+    },
+    {
+      "when": "2024.01",
+      "event": "第七届“强网杯”全国网络安全挑战赛 · 线下赛",
+      "team": "Nepnep",
+      "detail": "任领队 · 与 ThTsod 合作，把一道异构密码题的 KoH 推到全场第三",
+      "result": "全国三等奖",
+      "writeup": "qwb7-final",
+      "source": "战队荣誉榜",
+      "url": "https://nepnep.team/#glory"
+    },
+    {
+      "when": "2024.02",
+      "event": "L3HCTF 2024",
+      "team": "Nepnep",
+      "detail": "署名 4 题 · End_of_Programming（Misc），babySPN revenge、can_you_guess_me、badrlwe（Crypto）· 317 支队伍",
+      "result": "第 7 名",
+      "writeup": "l3hctf-2024",
+      "source": "CTFtime",
+      "url": "https://ctftime.org/event/2236/"
+    },
+    {
+      "when": "2024.08",
+      "event": "看雪·2024 KCTF 秋季赛",
+      "team": "Nepnep",
+      "detail": "攻击方",
+      "result": "第 1 名",
+      "source": "战队荣誉榜",
+      "url": "https://nepnep.team/#glory"
+    },
+    {
+      "when": "2024.09",
+      "event": "WMCTF 2024",
+      "team": "HASHTEAM · 山东大学",
+      "detail": "解出两道恩尼格玛机题 · 406 支队伍",
+      "result": "第 12 名",
+      "source": "CTFtime",
+      "url": "https://ctftime.org/event/2457/"
+    },
+    {
+      "when": "2024.09",
+      "event": "ByteCTF 2024",
+      "team": "Nepnep",
+      "detail": "署名 1 题 · magic_lfsr（Crypto）",
+      "result": "第 8 名",
+      "writeup": "bytectf-2024",
+      "source": "战队荣誉榜",
+      "url": "https://nepnep.team/#glory"
+    },
+    {
+      "when": "2024.11",
+      "event": "第八届“强网杯”全国网络安全挑战赛 · 线上赛",
+      "team": "Nepnep",
+      "detail": "署名 2 题 · traditional_game、apbq（Crypto）",
+      "result": "初赛第 3 名",
+      "writeup": "qwb8-online",
+      "source": "战队荣誉榜",
+      "url": "https://nepnep.team/#glory"
+    },
+    {
+      "when": "2025.03",
+      "event": "TPCTF 2025",
+      "team": "Nepnep",
+      "detail": "署名 2 题 · randomized random、Encrypted chat（Crypto）· 337 支队伍",
+      "result": "第 5 名",
+      "writeup": "tpctf-2025",
+      "source": "CTFtime",
+      "url": "https://ctftime.org/event/2645/"
+    },
+    {
+      "when": "2025.04",
+      "event": "ACTF 2025",
+      "team": "Nepnep",
+      "detail": "署名 1 题 · easy_log（Crypto）",
+      "result": "第 5 名",
+      "source": "战队荣誉榜",
+      "url": "https://nepnep.team/#glory"
+    }
+  ],
+  "writeups": [
+    {
+      "date": "2025-03",
+      "contest": "TPCTF 2025",
+      "title": "randomized random、Encrypted chat",
+      "page": "tpctf-2025",
+      "source": {
+        "label": "Nepnep 战队飞书比赛看板"
+      },
+      "blurb": "当时写在战队看板上的解题记录，这里原样搬入。",
+      "note": "只收录本人撰写的段落、代码和截图，同题其他队员的部分未收录。"
+    },
+    {
+      "date": "2024-11",
+      "contest": "第八届“强网杯”线上赛",
+      "title": "traditional_game、apbq",
+      "page": "qwb8-online",
+      "source": {
+        "label": "Nepnep 战队飞书比赛看板"
+      },
+      "blurb": "当时写在战队看板上的解题记录，这里原样搬入。",
+      "note": "只收录本人撰写的段落和代码，同题其他队员的部分未收录。"
+    },
+    {
+      "date": "2024-09",
+      "contest": "ByteCTF 2024",
+      "title": "magic_lfsr",
+      "page": "bytectf-2024",
+      "source": {
+        "label": "Nepnep 战队飞书比赛看板"
+      },
+      "blurb": "当时写在战队看板上的解题记录，这里原样搬入。",
+      "note": "只收录本人撰写的段落和截图。"
+    },
+    {
+      "date": "2024-02",
+      "contest": "L3HCTF 2024",
+      "title": "can_you_guess_me 等三题",
+      "page": "l3hctf-2024",
+      "source": {
+        "label": "Nepnep 战队飞书比赛看板"
+      },
+      "blurb": "当时写在战队看板上的解题记录，这里原样搬入。",
+      "note": "只收录本人撰写的段落、代码和截图，同题其他队员的部分未收录。End_of_Programming 一题在看板上没有留下解题记录。"
+    },
+    {
+      "date": "2024-01",
+      "contest": "第七届“强网杯”线下赛",
+      "title": "FF24（KoH）",
+      "page": "qwb7-final",
+      "source": {
+        "label": "Nepnep 战队飞书比赛看板"
+      },
+      "blurb": "线下赛时写在战队看板上的推导和脚本，这里原样搬入。",
+      "note": "FF24 由 hacbit、ThTsOd 署名，本页只摘录本人写下的片段。"
+    },
+    {
+      "date": "2023-12",
+      "contest": "第七届“强网杯”线上赛",
+      "title": "Discrete log、1515、BabyRSA、guess_game、not only rsa 等",
+      "page": "qwb7-online",
+      "source": {
+        "label": "Nepnep 战队飞书比赛看板"
+      },
+      "blurb": "线上赛期间写在战队看板上的题解，这里原样搬入。",
+      "note": "只收录本人撰写的段落、代码和截图。原帖另有一个附件 discrete_log_task1.zip，未搬入。"
+    },
+    {
+      "date": "2023-09-04",
+      "contest": "看雪·2023 KCTF 年度赛 · 第二题「CN星际基地」",
+      "title": "KCTF 第二题 Nepnep 题解",
+      "page": "kctf-2023-q2",
+      "source": {
+        "url": "https://bbs.kanxue.com/thread-278719.htm",
+        "label": "看雪安全社区"
+      },
+      "note": "本题的求解脚本 k2.py 见看雪原帖的附件，需登录后下载。"
+    },
+    {
+      "date": "2023-08",
+      "contest": "WMCTF 2023",
+      "title": "welcomesigner 的故障分析",
+      "page": "wmctf-2023",
+      "source": {
+        "label": "Nepnep 战队飞书比赛看板"
+      },
+      "blurb": "当时写在战队看板上的解题记录，这里原样搬入。",
+      "note": "welcomesigner2 在看板上只有署名，没有留下文字记录。"
+    },
+    {
+      "date": "2023-08",
+      "contest": "NepCTF 2023 · 出题人题解",
+      "title": "bombe-Rejewski、Bombe-crib、recover（恩尼格玛机）",
+      "page": "nepctf-2023-enigma",
+      "source": {
+        "label": "Nepnep 战队飞书知识库"
+      },
+      "blurb": "给 NepCTF 出的三道恩尼格玛机题，赛后写的出题题解，这里原样搬入。",
+      "note": "只收录本人撰写的段落、截图和脚本附件。"
+    },
+    {
+      "date": "2023-06",
+      "contest": "SCTF 2023",
+      "title": "全频带阻塞干扰（下）、Rango",
+      "page": "sctf-2023",
+      "source": {
+        "label": "Nepnep 战队飞书比赛看板"
+      },
+      "blurb": "当时写在战队看板上的解题记录，这里原样搬入。",
+      "note": "只收录本人撰写的段落和截图，同题其他队员的部分未收录。"
+    },
+    {
+      "date": "2022-08",
+      "contest": "华为 HWS",
+      "title": "easyRSA 与两道侧信道题",
+      "page": "hws-2022",
+      "source": {
+        "label": "本人飞书文档《HWS WP》"
+      },
+      "blurb": "当时随手写的三道题的题解，这里原样搬入。",
+      "note": "只做了感兴趣的侧信道和密码题；第三道侧信道题当时没有做完。"
+    },
+    {
+      "date": "2022-07",
+      "contest": "NepCTF · 出题人题解",
+      "title": "中学数学、P or S、Timing",
+      "page": "nepctf-2022-crypto",
+      "source": {
+        "label": "本人飞书文档《Nepctf cry WP part2》"
+      },
+      "blurb": "给 NepCTF 密码题写的官方题解（下半部分），这里原样搬入。",
+      "note": ""
+    },
+    {
+      "date": "2022",
+      "contest": "看雪·2022 KCTF 春季赛 · 第十一题 虫洞末世",
+      "title": "KCTF2022 春季赛 第十一题 虫洞末世",
+      "url": "https://bbs.kanxue.com/thread-273159.htm"
+    },
+    {
+      "date": "2022",
+      "contest": "看雪·2022 KCTF 春季赛 · 第十二题 尊严之战",
+      "title": "第十二题 尊严之战 Nep WP",
+      "url": "https://bbs.kanxue.com/thread-273206.htm"
+    },
+    {
+      "date": "2021-10-12",
+      "contest": "第四届广东强网杯",
+      "title": "gdqwb2021",
+      "url": "/ctf/2021/10/12/gdqwb2021/"
+    },
+    {
+      "date": "2021-08-23",
+      "contest": "祥云杯 · HASH-TEAM 总第 58、高校组第 31",
+      "title": "xyb-WP",
+      "url": "/ctf/2021/08/23/xyb-WP/"
+    },
+    {
+      "date": "2021-05-25",
+      "contest": "MTCTF",
+      "title": "mtctf WP",
+      "url": "/ctf/2021/05/25/mtctf/"
+    },
+    {
+      "date": "2021-05-16",
+      "contest": "全国大学生信息安全竞赛 · 半决赛",
+      "title": "ciscn_2021 HASH-TEAM RE/cry WP",
+      "url": "/ctf/2021/05/16/ciscn-2021/"
+    },
+    {
+      "date": "2021-05-14",
+      "contest": "红帽杯",
+      "title": "红帽密码",
+      "url": "/ctf/2021/05/14/LLL/"
+    },
+    {
+      "date": "2021-05-12",
+      "contest": "蓝帽杯",
+      "title": "vegenere 再探究",
+      "url": "/ctf/2021/05/12/vegenere/"
+    }
+  ],
+  "teams": [
+    {
+      "name": "HASHTEAM · 山东大学",
+      "role": "2020 级队员，密码方向主力；后来任总负责人，主导制度条例设计并推动落实。2024 年 CTFtime 评级中国第 10、全球第 167。完整战绩包含其他队员：",
+      "links": [
+        {
+          "label": "CTFtime 队伍页",
+          "url": "https://ctftime.org/team/267394"
+        },
+        {
+          "label": "战队官网",
+          "url": "https://hashteam.club"
+        }
+      ]
+    },
+    {
+      "name": "Nepnep 联合战队",
+      "role": "密码组负责人：组织密码组的比赛复现与日常分享，建设知识库。完整战绩包含其他队员：",
+      "links": [
+        {
+          "label": "CTFtime 队伍页",
+          "url": "https://ctftime.org/team/106104"
+        },
+        {
+          "label": "战队官网",
+          "url": "https://nepnep.team"
+        }
+      ]
+    }
+  ]
+}

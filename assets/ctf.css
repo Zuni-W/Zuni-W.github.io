@@ -1,0 +1,55 @@
+/* CTF 档案与搬入的题解：挂在旧博客（Stellar）下的独立样式，不依赖学术主页的 academic.css。
+   灰阶取自博客主题的变量，深浅两种配色下都可读；强调色沿用学术主页的绛红，深色下换浅一档。 */
+.ctf{--ctf-accent:#7c303f;--ctf-muted:var(--text-p2,#5f6662);--ctf-line:var(--block-border,#dedfd7);--ctf-wash:var(--block,#f0f0e9)}
+@media(prefers-color-scheme:dark){.ctf{--ctf-accent:#e8a7ae}}
+.ctf .ctf-lead{font-weight:600;margin:.4rem 0 1.2rem}
+.ctf .ctf-records{margin:0 0 .6rem;border-top:1px solid var(--ctf-line)}
+.ctf .ctf-row{display:grid;grid-template-columns:4.2rem minmax(0,1fr) auto;gap:1rem;padding:1.05rem 0;border-bottom:1px solid var(--ctf-line)}
+.ctf .ctf-row time{font-size:.8125rem;line-height:2.4;color:var(--ctf-accent);white-space:nowrap}
+.ctf .ctf-team{font-size:.75rem;font-weight:600;color:var(--ctf-muted);margin:0 0 .1rem}
+.ctf .ctf-row h3{margin:0;font-size:1.05rem;line-height:1.5;font-weight:500;border:0}
+.ctf .ctf-detail{font-size:.8125rem;line-height:1.8;color:var(--ctf-muted);margin:.15rem 0 0}
+.ctf .ctf-result{display:flex;flex-direction:column;align-items:flex-end;gap:.15rem}
+.ctf .ctf-result strong{font-size:1.1rem;font-weight:500;color:var(--ctf-accent);white-space:nowrap}
+.ctf .ctf-result a{font-size:.75rem;color:var(--ctf-muted);border-bottom:1px solid var(--ctf-line);white-space:nowrap}
+.ctf .ctf-result a:hover{color:var(--ctf-accent)}
+.ctf .ctf-note,.ctf .ctf-meta{font-size:.8125rem;color:var(--ctf-muted)}
+.ctf ul.ctf-writeups{list-style:none;padding:0;margin:0}
+.ctf .ctf-writeups li{display:grid;grid-template-columns:5.2rem minmax(0,1fr);column-gap:.9rem;padding:.55rem 0;border-bottom:1px dashed var(--ctf-line);font-size:.9375rem}
+.ctf .ctf-writeups time{color:var(--ctf-accent);font-size:.8125rem;line-height:1.8}
+.ctf .ctf-writeups a{color:var(--ctf-accent)}
+.ctf .ctf-writeups a:hover{text-decoration:underline}
+.ctf .ctf-teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.ctf .ctf-team-card{border:1px solid var(--ctf-line);padding:1rem 1.1rem}
+.ctf .ctf-team-card h3{margin:0 0 .35rem;font-size:1rem;font-weight:500;border:0}
+.ctf .ctf-team-card p{font-size:.8125rem;margin:0}
+.ctf .ctf-team-card p.ctf-links{margin-top:.5rem}
+.ctf .ctf-team-card a{font-size:.75rem;color:var(--ctf-accent)}
+.ctf .ctf-blurb{background:var(--ctf-wash);border-left:3px solid var(--ctf-accent);padding:.7rem 1rem;font-size:.875rem;color:var(--ctf-muted);margin:1rem 0 1.5rem}
+
+/* 题解正文 */
+.ctf .ctf-body p{font-size:.9375rem}
+.ctf .ctf-body p,.ctf .ctf-body li,.ctf .ctf-body a{overflow-wrap:anywhere}
+.ctf .ctf-body a{color:var(--ctf-accent)}
+.ctf .ctf-body a:hover{text-decoration:underline}
+.ctf .ctf-body pre{margin:.3rem 0 1.4rem;padding:1rem 1.1rem;overflow:auto;background:var(--block);border-radius:4px;font-size:.8125rem;line-height:1.7;tab-size:4}
+.ctf .ctf-body pre code{background:transparent;word-break:normal;color:inherit;font-size:inherit}
+.ctf .ctf-body figure{margin:.6rem 0 1.5rem}
+.ctf .ctf-body img{max-width:100%;height:auto;border:1px solid var(--ctf-line);background:#fff}
+.ctf .ctf-body figcaption{font-size:.75rem;color:var(--ctf-muted);margin-top:.35rem;text-align:center}
+.ctf .ctf-body math{font-size:1.06em}
+/* 长公式可在自己的盒子里横向滚动；纵向设为 hidden，否则浏览器会在每个公式右侧预留一条滚动条的位置。 */
+.ctf .ctf-body .math{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:bottom;font-family:Georgia,"Times New Roman","Songti SC",SimSun,serif}
+.ctf .ctf-body p.fragment{color:var(--text-p2,#555b57)}
+.ctf .ctf-body p.muted{font-size:.8125rem;color:var(--ctf-muted)}
+.ctf .ctf-body details pre{margin:0;border:0}
+.ctf .ctf-note{border-top:1px dashed var(--ctf-line);margin-top:2rem;padding-top:1rem}
+
+@media(max-width:760px){
+.ctf .ctf-row{grid-template-columns:4.2rem minmax(0,1fr);gap:.2rem .8rem}
+.ctf .ctf-result{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:.4rem .9rem}
+.ctf .ctf-result strong{white-space:normal}
+.ctf .ctf-teams{grid-template-columns:1fr}
+.ctf .ctf-writeups li{display:block}
+.ctf .ctf-writeups time{display:inline-block;min-width:5.2rem}
+}

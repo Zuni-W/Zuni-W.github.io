@@ -1,0 +1,847 @@
+<h2>Discrete log</h2>
+<p>题目内容：</p>
+<p>离散对数分离</p>
+<p>根据格式使用hex开方爆破量每个字节256降到16；分离这个词，直接猜测BSGS，再次开方，两个字节做一个字节；发现过慢，考虑pow次数和递推关系，再次减16的常数；最高复杂度计算为15byte对应2**30（实际实现是2**32），实际实现为14byte可接受（考虑大常数操作），死马当活马医跑到12byte出了。</p>
+<pre><code class="language-python">#!/usr/bin/python3
+# Author: David Byrne
+# COMP 559 CSUCI 
+# bsgs.py solves for x in g^x = h % p 
+# This implimentation uses a binary try and has a asymptotic bound of Nlog(N) where N = sqrt(p)
+# USAGE: bsgs.py &lt;g&gt; &lt;h&gt; &lt;p&gt;
+#        where g^x = h % p 
+# Dependancies: uses pip3 to install bintrees 
+
+import sys
+from math import ceil, sqrt, floor
+from bintrees import BinaryTree
+from Crypto.Util.number import *
+from Crypto.Util.Padding import pad
+from tqdm import *
+def bsgs(g, h, p, l):
+
+    lB=l//2
+    lG=l//2+l%2
+    assert(lB+lG==l)
+    gG=pow(g,1&lt;&lt;(lB*8),p)
+    #Store big steps in bTree so that we can search in logn time 
+    L0  =dict()
+    
+    for i in trange(16**(lB-1)):
+        t=pow(g, bytes_to_long((hex(i)[2:].zfill(lB-1)[:lB-1]+&quot;0&quot;).encode()), p)%p
+        for j in range(10):
+            L0[t]=i*16+j
+            t=g*t%p
+        delta=pow(g,0x61-58,p)
+        t=delta*t%p
+        for j in range(10,16):
+            L0[t]=i*16+j
+            t=g*t%p
+    #L1  = ({pow(g, bytes_to_long(hex(i)[2:].zfill(lB).encode()), p) : i for i in trange(16**lB)}) 
+    #L1=BinaryTree(L0)
+    #print(L1)
+    # Precompute via Fermat&#x27;s Little Theorem
+    c = pow(gG,(p - 2), p)
+    L3=dict()
+    for i in trange(16**(lG-1)):
+        t=h*pow(c, bytes_to_long((hex(i)[2:].zfill(lG-1)[:lG-1]+&quot;0&quot;).encode()), p)%p
+        for j in range(10):
+            L3[t]=i*16+j
+            if t in L0:
+                print()
+                print()
+                print(hex(L3[t]),hex(L0[t]))
+                print()
+                print()
+            t=c*t%p
+            
+        delta=pow(c,0x61-58,p)
+        t=delta*t%p
+        for j in range(10,16):
+            L3[t]=i*16+j
+            if t in L0:
+                print()
+                print()
+                print(hex(L3[t]),hex(L0[t]))
+                print()
+                print()
+            t=c*t%p
+            
+    #L1  = ({pow(g, bytes_to_long(hex(i)[2:].zfill(lB).encode()), p) : i for i in trange(16**lB)}) 
+    #L2=BinaryTree(L3)
+    
+    #Store Little Steps 
+    #L2  = BinaryTree({h*pow(c, bytes_to_long(hex(i)[2:].zfill(lG).encode()), p)%p : i for i in trange(16**lG)}) 
+    #L2 = BinaryTree({(h * pow(c, j, p)) % p: j for j in range(N)})
+
+    #for key in L2.keys():                    #O(n)
+    #  if L1.__contains__(key):               #computed in log(n) time  
+    #      x= (hex(L2.get(key))[2:].zfill(lG)  )+(hex(L1.get(key))[2:].zfill(lB)  )
+    #      print(x)
+    return &quot;Done&quot; 
+
+G=81509526880388735889416323315415569108291384222778706185086395221652833404327998303800033845049047602088589638892104119402203830206287074345296428435070955309191431347221104582287693030789424417322261292051626966873094211487470206322831549615172561090219901767594753349832858096124276356035830397105280888039
+C=29737844414484227042583238723264452227248395610640873386072564891456743903746567553673744042222923607042844597519681155283954584963188167500919290368943870367285077941912576995037565296298269025028056971317014521332846958808554996595197996154482693397700773304447631642408906813462976409113186772511505564042
+p=173383907346370188246634353442514171630882212643019826706575120637048836061602034776136960080336351252616860522273644431927909101923807914940397420063587913080793842100264484222211278105783220210128152062330954876427406484701993115395306434064667136148361558851998019806319799444970703714594938822660931343299
+
+bsgs(G,C,p,4)
+
+p = 173383907346370188246634353442514171630882212643019826706575120637048836061602034776136960080336351252616860522273644431927909101923807914940397420063587913080793842100264484222211278105783220210128152062330954876427406484701993115395306434064667136148361558851998019806319799444970703714594938822660931343299
+g = 5
+c = 105956730578629949992232286714779776923846577007389446302378719229216496867835280661431342821159505656015790792811649783966417989318584221840008436316642333656736724414761508478750342102083967959048112859470526771487533503436337125728018422740023680376681927932966058904269005466550073181194896860353202252854
+
+#c = 66709321337458587423776987605701818257613313362586881251999066237186628323772863389773996209182241027488063804961445336108724633407179462698039232432200137151572323086928079017577510262471282973357934326612643701491263300680260133513185687842416078501233296643080554312874521835722971524999440610097231049395
+c = 75437631269929378833306874072157397260664865798634587573091600299040276203173873516316346652743810428715887163541596773593886452574706949908653592343060268365674547750114953791903417469581566890320953089108266215790178561435324717761572957036938459326940868177175810771527414273855694732787840313536040233618
+
+for i in tqdm(range(1,15)):
+    flag=b&quot;flag{&quot;+b&quot;\x00&quot;*i+b&quot;}&quot;
+    flag0=pad(flag,128)
+    po=(len(flag0)-(i+5))*8
+    G1=pow(g,2**po,p)
+    ginv=pow(g,p-2,p)
+    C1=c*pow(ginv,bytes_to_long( flag0),p)%p
+    try:
+        bsgs(G1,C1,p,i)
+    except:
+        print(&quot;wrong&quot;)
+        pass
+
+print(G1-G)
+print(C1-C)
+
+flag{61e8007dd65f}</code></pre>
+<figure><img src="/assets/ctf/qwb7-online/qwb7-online-01.png" alt="第七届强网杯线上赛 截图 1" loading="lazy" width="1371" height="217"><figcaption>截图 1</figcaption></figure>
+<h2>1515</h2>
+<p>（题目增加了pow过程）</p>
+<p>crypto23原论文，有仓库，修改代码我修改代码试试。</p>
+<pre><code class="language-c++">from tqdm import tqdm
+from hashlib import sha256
+from pwn import *
+
+io=remote(&quot;47.104.147.171&quot;,&quot;1515&quot;)
+r0,check=io.recvline().split()
+r0=int(r0)
+check=check.decode()
+for i in tqdm(range(2**22)):
+    if sha256(str(i*r0).encode()).hexdigest()==check:
+        io.sendline(str(i))
+        break
+    
+
+m=0
+t=io.recvline()
+t=io.recvuntil(&quot;r0:&quot;)
+t=io.recvuntil(&quot;r0: &quot;)
+t=io.recvline()
+A0=[]
+while t[0]==91:
+    t=t.replace(b&quot;[ &quot;,b&quot;[&quot;)
+    t=t.replace(b&quot;[ &quot;,b&quot;[&quot;)
+    t=t.replace(b&quot;[ &quot;,b&quot;[&quot;)
+    t=t.replace(b&quot;[ &quot;,b&quot;[&quot;)
+    t=t.replace(b&quot;    &quot;,b&quot;,&quot;)
+    t=t.replace(b&quot;   &quot;,b&quot;,&quot;)
+    t=t.replace(b&quot;  &quot;,b&quot;,&quot;)
+    t=t.replace(b&quot; &quot;,b&quot;,&quot;)
+    A0.append(eval(t))
+    m+=1
+    t=io.recvline()
+
+print(m)
+print(len(A0),len(A0[0]))
+q=(max([max(i) for i in A0]))+1
+print(q)
+u=eval(t)
+print(u)
+n=len(u)
+print(n)
+
+Zq = IntegerModRing(q)
+u=vector(Zq,u)
+
+#print(str(list(u)))
+#io.sendline(str(list(u)).encode())
+#io.interactive()
+
+from fpylll import BKZ, GSO, IntegerMatrix, LLL
+from fpylll.algorithms.bkz2 import BKZReduction as BKZ2
+
+from sage.all import IntegerModRing, ZZ, matrix, identity_matrix, \
+        random_matrix, random_vector, vector
+from g6k import Siever
+
+from numpy import array, zeros
+from numpy.linalg import norm
+
+import sys
+
+#  mitaka n512q257
+n = 512
+m_ = 1024
+m = m_ + 1
+q = 277
+nu = 1510
+
+Zq = IntegerModRing(q)
+u=vector(Zq,u)
+A0=matrix(Zq,A0)
+# ISIS matrix
+Id = identity_matrix
+#A0=
+#A0 = random_matrix(Zq, m_-n, n)
+# keeping the ``raw`` ISIS matrix to check everything at the end
+AISIS = matrix.block(Zq, [[identity_matrix(ZZ, n)], [A0]])  # % q
+
+# uniform ISIS target
+#u = random_vector(Zq, n)
+
+# SIS* matrix
+Au0 = matrix.block(Zq, [[matrix(u)], [A0]])  # % q
+Afull = matrix.block(Zq, [[identity_matrix(ZZ, n)], [Au0]])  # % q
+# keeping a numpy version of Afull makes life easier later
+A_np = array(Afull.lift())
+
+print(&quot;SIS* instance built&quot;)
+
+# basis of the SIS* kernel lattice
+B = matrix.block(ZZ, [[q*Id(n), 0], [-Au0, Id(m-n)]])
+print(&quot;Full basis built&quot;)
+
+&quot;&quot;&quot;
+The basis B that has been built is the kernel for the SIS* matrix (columns)
+
+A&#x27; = (Id || u ||  A0) in ZZ_q^(n x (n + 1 + n))
+   = (Id || Au0)
+
+where u is the uniform ISIS target vector and A0 is uniform in ZZ_q^(n x n).
+We rewrite this as
+
+A&#x27; = (A_1&#x27; A_2&#x27;) = (Id || Au0)
+
+The basis, in ~row~ notation, is
+
+[q I_n     0   ]
+[  U   I_(n+1) ]
+
+where U = - (A_1&#x27;)^-1 A_2&#x27; = -Au0
+&quot;&quot;&quot;
+
+# take a 2z dimensional block, with volume q^z
+# i.e. symmetric around the centre of the basis
+z1 = 80
+z2 = 80
+d = z1+z2
+&quot;&quot;&quot;
+Note that because of the form of the basis, the basis of the
+projected sublattice we are concerned with can be directly
+taken from the full basis as below.
+
+First we project against some number k of q vectors to take
+
+[q I_n     0   ]
+[  U   I_(n+1) ]
+
+to
+
+[0        0         0   ]
+[0  q I_(n - k)     0   ]
+[0    U[k:n]    I_(n+1) ]
+
+where U[k:n] is the kth to the (n-1)th columns of U.
+Then we simply do not include the final k row vectors.
+&quot;&quot;&quot;
+B_ = matrix(B)[n-z1:n+z2, n-z1:n+z2]
+
+beta_BKZ = 30
+beta_sieve = 80
+
+
+def complete_solution(v):
+    # this lifts and reduces a vector from the projected sublattice sieve
+    x = zeros(m, dtype=&quot;int32&quot;)
+    x[n-z1:n+z2] = v
+    y = (x.dot(A_np))[:n-z1] % q
+    y -= q * (y &gt; q/2)
+    x[:n-z1] = -y
+    return x
+
+
+print(&quot;Partial basis built&quot;)
+C = B_.LLL()
+print(&quot;Partial Basis LLL reduced&quot;)
+
+X = IntegerMatrix.from_matrix(C)
+M = GSO.Mat(X, float_type=&quot;ld&quot;, U=IntegerMatrix.identity(d),
+            UinvT=IntegerMatrix.identity(d))
+lll = LLL.Reduction(M)
+bkz = BKZ2(lll)
+g6k = Siever(M)
+
+for bs in range(5, beta_BKZ+1):
+    param = BKZ.Param(block_size=bs, max_loops=1, auto_abort=True)
+    print(&quot;\rBKZ-%d / %d ... &quot; % (bs, beta_BKZ), end=&quot;&quot;)
+    bkz(param)
+    bkz.lll_obj()
+    sys.stdout.flush()
+print(&quot;BKZ profile :&quot;)
+
+for x in bkz.M.r():
+    print(&quot;%.3f&quot; % (x**.5), end=&quot; &quot;)
+print
+
+g6k.initialize_local(0, beta_sieve-20, beta_sieve)
+g6k(alg=&quot;gauss&quot;)
+while g6k.l &gt; 0:
+    g6k.extend_left()
+    g6k(alg=&quot;gauss&quot; if g6k.n &lt; 50 else &quot;hk3&quot;)
+    print(&quot;\r Sieve-%d / %d ... &quot; % (g6k.n, beta_sieve), end=&quot;&quot;)
+    sys.stdout.flush()
+
+with g6k.temp_params(saturation_ratio=.9):
+    g6k(alg=&quot;gauss&quot; if g6k.n &lt; 50 else &quot;hk3&quot;)
+
+
+print(&quot;\n Sieving Done&quot;)
+
+norms = []
+
+X_ = array(matrix(X))[:beta_sieve]
+print(X_.shape)
+
+trials = 0
+FailZ, FailC, FailN = 0, 0, 0
+for vec in g6k.itervalues():
+    trials += 1
+    v = array(vec)
+    x = v.dot(X_)
+
+    if (x % q == 0).all():
+        # trivial vector: all mod q
+        FailZ += 1
+        continue
+
+    if abs(x[z1]) != 1:
+        # we do not recieve +/-1 in the first position, we we cannot
+        # solve ISIS for u
+        FailC += 1
+        continue
+
+    lx = norm(array(x))
+    y = complete_solution(x)
+    ly = norm(y)
+    if ly &lt; nu:
+        break
+    # the norm of the solution is too long
+    FailN += 1
+
+
+print(&quot;Failures: \n\t %d lifts were 0 mod q,\n\t %d lifts didn&#x27;t had the coeff +/- 1,\n\t %d lifts were too long&quot; % (FailZ, FailC, FailN)) # noqa
+if trials == g6k.db_size():
+    print(&quot;FAILED: All %d candidates lifted. No solution found &quot;%g6k.db_size())
+    exit()
+
+# Reconstructing ISIS solution from SIS* solution
+f = - y[n]
+x = vector(ZZ, list(f * y[:n])+list(f * y[n+1:]))
+
+# Checking it all
+
+print(x * AISIS == u)
+print(x.norm().n() &lt; nu)
+
+# Claiming victory
+print(&quot;SUCCESS: ISIS solved after %d lifts, out of %d candidates !&quot; % (trials, g6k.db_size())) # noqa
+print(&quot;Solution Norm:&quot;, x.norm().n(), &quot; &lt; &quot;, nu)
+print(&quot;solution :&quot;, x)
+
+print(str(list(x)))
+io.sendline(str(list(x)))
+print(io.recvline())
+print(io.recvline())</code></pre>
+<p>已知小笔记本BKZ最多跑到30，测试sieve跑到80风扇飞转，不敢增加，最终尝试BKZ 20，25，30；sieve 70，75，80；结合共九种可能。最开始测算norm不会超过4000，测试输入输出格式；</p>
+<figure><img src="/assets/ctf/qwb7-online/qwb7-online-02.png" alt="第七届强网杯线上赛 截图 2" loading="lazy" width="697" height="227"><figcaption>截图 2</figcaption></figure>
+<p>因为不知道v，但根据题目1515和原脚本1470填了一个1515，后来跑（25，75）发现v=1510。</p>
+<figure><img src="/assets/ctf/qwb7-online/qwb7-online-03.png" alt="第七届强网杯线上赛 截图 3" loading="lazy" width="438" height="243"><figcaption>截图 3</figcaption></figure>
+<p>先挂了个边界随缘跑着，回来发现出了。</p>
+<figure><img src="/assets/ctf/qwb7-online/qwb7-online-04.png" alt="第七届强网杯线上赛 截图 4" loading="lazy" width="880" height="285"><figcaption>截图 4</figcaption></figure>
+<p>但是复现不到了</p>
+<h2>BabyRSA</h2>
+<p><a href="https://www.sciencedirect.com/science/article/pii/S0304397523002116#se0060" target="_blank" rel="noopener noreferrer">https://www.sciencedirect.com/science/article/pii/S0304397523002116#se0060</a></p>
+<pre><code class="language-python">from collections import namedtuple
+from Crypto.Util.number import *
+from gmpy2 import iroot
+import math
+
+Complex = namedtuple(&quot;Complex&quot;, [&quot;re&quot;, &quot;im&quot;])
+
+def complex_mult(c1, c2, modulus):
+    return Complex(
+        (c1.re * c2.re - c1.im * c2.im) % modulus,
+        (c1.re * c2.im + c1.im * c2.re) % modulus,
+    )
+
+def complex_pow(c, exp, modulus):
+    result = Complex(1, 0)
+    while exp &gt; 0:
+        if exp &amp; 1:
+            result = complex_mult(result, c, modulus)
+        c = complex_mult(c, c, modulus)
+        exp &gt;&gt;= 1
+    return result
+
+n=3742069424784752988383720173032207872888220387873660146043634021780098952538736140393842276321827610576739993604381580337125410255901447837880641433778618120086107977825948306598290315604983375052212048299444563909942295839467476380240158001581458313069627608450857427402020936425898059112136523056089
+e=2046156990143821891519617155645527795739597832561403113008917859788908851478671118321332112050381136941662612783705752803353063254597515490934040713109413190799403544345583078053145151383324653681858046122671113828121708221164519218192820601760334195360972744918031942492460649272710204468704213280172791871091672433233429334785755119923340368189339744611562203348124833449096902587104223531821891330563241671742554484643817004233160690000931702042654481404704396561739043371162955035594920732470961512613791881765930218154629691460960657928469756136522247396884924811255366230593326188570166786035767
+
+&#x27;&#x27;&#x27;
+n=611402847577596838649117628567007514815745193613363898749361
+e=256620536587836325389289742308993660982466972819568896656661249105081887104266414292000389611061562475252796784804753727
+&#x27;&#x27;&#x27;
+c=Complex(re=448588339392173441532674176063541274929378793500894689655038355423556286818350383087409408980831473054911467090951021236352693912574323970413662917869451836456426287927901996387799943172659658320675342980505508830243620077463869235486099263020875522587072120388356549722187351654917713197743276402376, im=3405068456504037320956742804937039950143790960017112674549465124109360704763430886992144847130791072709972171690359829280881223485955854510559948407342747065876037488012425500669006397081772926155666373926174642168350426920302383687362927949229380563448885524181165909772465454453472758645398573752023)
+
+alpha=int(e).bit_length()/int(n).bit_length()
+r=100
+beta=float(r/int(n).bit_length())
+print(alpha,beta)
+delta=0.7
+#print(7/3-(4*beta)/3-math.sqrt((1-4*beta)*(1+3*alpha-4*beta)))
+#assert delta &lt; 7/3-(4*beta)/3-math.sqrt((1-4*beta)*(1+3*alpha-4*beta))
+
+P.&lt;x, y&gt; = PolynomialRing(ZZ)
+X = 2 * ceil(n ^ (alpha + delta - 2))
+Y = 3 * ceil(n ^ (0.5 - 2 * beta))
+
+m = 4
+t = floor(m*(1+4*beta-delta)/(1-4*beta))
+
+Zr=Zmod(2^r)
+u0=Zr(n).nth_root(2)
+u0=int(u0)
+#print(u0)
+v0=(2*u0+(n-u0^2)*inverse_mod(u0,2^(2*r)))%2^(2*r)
+v0=int(v0)
+#print(v0)
+a1=v0*inverse_mod(2^(2*r-1),e)
+a2=-((n+1)^2-v0^2)*inverse_mod(2^(4*r),e)
+a3=-inverse_mod(2^(4*r),e)
+a1,a2,a3=int(a1%e),int(a2%e),int(a3%e)
+f = x*y^2 + a1*x*y + a2*x + a3
+#print(a1,a2,a3)
+
+polys=[]
+monomials = []
+mono_set=set()
+for s in range(m+1):
+    for i in range(s,m+1):
+        for j in range(2*s,2*s+2):
+            g = x^(i-s) * y^(j-2*s) * f^s * e^(m-s)        
+            polys.append(g)
+
+for s in range(m+1):
+    i = s
+    for j in range(2*s+2,2*s+t+1):
+        h = x^(i-s) * y^(j-2*s) * f^s * e^(m-s)
+        polys.append(h)
+
+
+     
+#print(polys)
+print(len(polys))
+
+
+for poly in polys:
+    for v in poly.monomials():
+        if v not in monomials:
+            monomials.append(v)
+
+mat = [[0 for j in range(len(monomials))] for i in range(len(polys))]
+#print(monomials)
+for i, poly in enumerate(polys):
+    for j, mono in enumerate(monomials):
+        mat[i][j] = poly.monomial_coefficient(mono)*mono(X,Y)
+
+#print(len(mat),len(mat[0]))
+#print(mat)
+mat = Matrix(ZZ, mat)
+mat = mat.LLL()
+print(&#x27;LLL done!&#x27;)
+pols = []
+
+for i in range(len(polys)):
+    f = sum(mat[i][k] * monomials[k] / monomials[k](X, Y) for k in range(len(monomials)))
+    pols.append(f)
+
+print(len(pols))
+
+#print(pols)
+for i in range(len(pols)-1,3,-1):
+    print(i)
+    try:
+        v=Ideal(pols[:i]).variety(ring=ZZ)
+        if len(v)&gt;0:
+           print(v)
+    except Exception as e:
+        print(e)
+        pass
+
+
+#[{y: 2723733177693403445364104529241629613625328857830441661912790932581905748456909886419575124, x: 8699830199835719129343601912894886400318201510796921105196103385555256507209697714874022330353411843364358645115522803576131661633685117206920619585954232371866222434065467419369886700064407396637517571861364}]
+
+k=8699830199835719129343601912894886400318201510796921105196103385555256507209697714874022330353411843364358645115522803576131661633685117206920619585954232371866222434065467419369886700064407396637517571861364
+v=2723733177693403445364104529241629613625328857830441661912790932581905748456909886419575124
+paddq=2**(2*r)*v+v0
+print(paddq)
+pminusq=int(iroot(paddq**2-4*n,2)[0])
+print(pminusq)
+p=(paddq+pminusq)//2
+q=paddq-p
+print(is_prime(p),is_prime(q))
+d=inverse_mod(e,(p**2-1)*(q**2-1))
+m=complex_pow(c,d,n)
+flag=long_to_bytes(m[0])+long_to_bytes(m[1])
+print(flag)
+#b&#x27;flag{1954c52dc8a10cf39362cfd23bd6d900}&#x27;</code></pre>
+<h2>guess_game</h2>
+<p>积分攻击，参考论文《Bit-Pattern Based Integral Attack》</p>
+<figure><img src="/assets/ctf/qwb7-online/qwb7-online-05.png" alt="第七届强网杯线上赛 截图 5" loading="lazy" width="813" height="679"><figcaption>截图 5</figcaption></figure>
+<p>不过这个没复现出来，通过测试发现有个如下的特征，即构造的一个结构，在正确解密到第三轮AK之后在每个sbox的位置都存在一组d3d2d1d0</p>
+<figure><img src="/assets/ctf/qwb7-online/qwb7-online-06.png" alt="第七届强网杯线上赛 截图 6" loading="lazy" width="1282" height="419"><figcaption>截图 6</figcaption></figure>
+<p>果断使用，it works</p>
+<pre><code class="language-c++">token=&quot;icq2d4038eeba0b998b8fc73c64a581a&quot;
+
+from pwn import *
+
+p=remote(&quot;47.97.69.130&quot;,&quot;22333&quot;)
+p.sendline(token)
+
+
+from Crypto.Util.number import bytes_to_long, long_to_bytes
+from os import urandom
+from binascii import unhexlify
+sbox = [0xc, 0x5, 0x6, 0xb, 0x9, 0x0, 0xa, 0xd, 0x3, 0xe, 0xf, 0x8, 0x4, 0x7, 0x1, 0x2]
+class cipher:
+    def __init__(self, key, rounds=4):
+        self.key = key
+        self.rounds = rounds
+        self.sbox = [0xc, 0x5, 0x6, 0xb, 0x9, 0x0, 0xa, 0xd, 0x3, 0xe, 0xf, 0x8, 0x4, 0x7, 0x1, 0x2]
+        self.pbox = [0, 16, 32, 48, 1, 17, 33, 49, 2, 18, 34, 50, 3, 19, 35, 51, 4, 20, 36, 52, 5, 21, 37, 53, 6, 22, 38, 54, 7, 23, 39, 55, 8, 24, 40, 56, 9, 25, 41, 57, 10, 26, 42, 58, 11, 27, 43, 59, 12, 28, 44, 60, 13, 29, 45, 61, 14, 30, 46, 62, 15, 31, 47, 63]
+        self.rk = self.genrk(self.key)
+
+    def substitution(self, state):
+        output = 0
+        for i in range(16):
+            output += self.sbox[state &gt;&gt; (i*4) &amp; 0xF] &lt;&lt; (i*4)
+        return output
+
+    def invsubstitution(self, state):
+        output = 0
+        for i in range(16):
+            output += self.sbox.index(state &gt;&gt; (i*4) &amp; 0xF) &lt;&lt; (i*4)
+        return output
+
+    def permutation(self, state):
+        output = 0
+        for i in range(64):
+            output += ((state &gt;&gt; i) &amp; 0x1) &lt;&lt; self.pbox[i]
+        return output
+
+    def invpermutation(self, state):
+        output = 0
+        for i in range(64):
+            output += ((state &gt;&gt; i) &amp; 0x1) &lt;&lt; self.pbox.index(i)
+        return output
+
+    def genrk(self, key):
+        rk = []
+        for i in range(1, self.rounds+1):
+            rk.append(key &gt;&gt; 16)
+            key = ((key &amp; (2**19-1)) &lt;&lt; 61) + (key &gt;&gt; 19)
+            key = (self.sbox[key &gt;&gt; 76] &lt;&lt; 76)+(key &amp; (2**76-1))
+            key ^= i &lt;&lt; 15
+        return rk
+
+    def addrk(self, state, rk):
+        return state ^ rk
+
+    def encrypt(self, pt):
+        state =pt
+        for i in range(self.rounds-1):
+            state = self.addrk(state, self.rk[i])
+            state = self.substitution(state)
+            state = self.permutation(state)
+        state = self.addrk(state, self.rk[-1])
+
+        return state
+
+    def hint(self, pt):
+        return self.encrypt(pt)
+
+game = cipher(0)
+gue=[set(range(16)) for i in range(16)]
+
+
+def trans(x):
+    xb=bin(x)[2:].zfill(64)
+    return int(xb[0::4]+xb[1::4]+xb[2::4]+xb[3::4],2)
+
+
+ans0={&quot;1&quot;*16,&quot;0&quot;*16,&quot;0&quot;*8+&quot;1&quot;*8,&quot;1&quot;*8+&quot;0&quot;*8}
+ans1={&quot;1&quot;*16,&quot;0&quot;*16,(&quot;0&quot;*4+&quot;1&quot;*4)*2,(&quot;1&quot;*4+&quot;0&quot;*4)*2}
+ans2={&quot;1&quot;*16,&quot;0&quot;*16,(&quot;0&quot;*2+&quot;1&quot;*2)*4,(&quot;1&quot;*2+&quot;0&quot;*2)*4}
+ans3={&quot;1&quot;*16,&quot;0&quot;*16,(&quot;0&quot;*1+&quot;1&quot;*1)*8,(&quot;1&quot;*1+&quot;0&quot;*1)*8}
+anss=[ans0,ans1,ans2,ans3]
+
+
+for times in range(5):
+    a=randint(0,2**60-1) 
+    t=[]
+    for i in range(16):
+        p.sendline(&quot;1&quot;)
+        p.recvuntil(&quot;pt in hex:&quot;)
+        p.sendline(hex(trans(a*16+i))[2:].zfill(16))
+        k=p.recvline()
+        t.append(int(k,16))
+    s=[]    
+    guen=[set() for i in range(16)]
+    for i in range(16):
+        s.append(game.invpermutation(t[i]))
+        
+    for st in range(16):
+      for guesskey in range(16):
+        pm=[]
+        for l in range(16):
+            pm.append(list(bin(sbox.index(guesskey^((s[l]&gt;&gt;(4*st))&amp;0xf)))[2:].zfill(4)))
+        p0=&quot;&quot;.join([pm[i][0] for i in range(16)])
+        p1=&quot;&quot;.join([pm[i][1] for i in range(16)])
+        p2=&quot;&quot;.join([pm[i][2] for i in range(16)])
+        p3=&quot;&quot;.join([pm[i][3] for i in range(16)])
+        ps=[p0,p1,p2,p3]
+        if all([pt in a for a,pt in zip(anss,ps)]):
+            guen[st].add(guesskey)
+      gue[st]&amp;=guen[st]
+
+keyn=0
+for st in range(16):
+    print(st,gue[st])
+    if len(gue[st])==1:
+      keyn|=list(gue[st])[0]&lt;&lt;(4*st)
+    else:
+        exit(0)
+
+
+keyn=game.permutation(keyn)
+for k in range(2**16):
+    keyall=(keyn&lt;&lt;16)+k
+    for i in [3,2,1]:
+        keyall^= i&lt;&lt;15
+        keyall = (sbox.index(keyall &gt;&gt; 76) &lt;&lt; 76)+(keyall &amp; (2**76-1))
+        keyall = (keyall&gt;&gt;61)+((keyall &amp; (2**61-1)) &lt;&lt; 19)
+    check=cipher(keyall)
+    for i in range(16):
+        ans=check.encrypt(trans(a*16+i))
+        if ans!=t[i]:
+            break
+    else:
+        print(keyall)
+
+
+kb=bin(keyall)[2:].zfill(80)
+
+p.sendline(&quot;2&quot;)
+for i in range(80):
+    print(p.recvuntil(&quot;&gt;&quot;))
+    p.sendline(kb[i])
+print(p.recvline())
+print(p.recvline())
+print(p.recvline())
+print(p.recvline())
+print(p.recvline())</code></pre>
+<figure><img src="/assets/ctf/qwb7-online/qwb7-online-07.png" alt="第七届强网杯线上赛 截图 7" loading="lazy" width="490" height="153"><figcaption>截图 7</figcaption></figure>
+<h2>not only rsa</h2>
+<p>Tonelli-Shanks 算法 </p>
+<pre><code class="language-c++">from Crypto.Util.number import *
+import gmpy2
+import time
+import random
+from tqdm import *
+
+p=91027438112295439314606669837102361953591324472804851543344131406676387779969
+
+n = 6249734963373034215610144758924910630356277447014258270888329547267471837899275103421406467763122499270790512099702898939814547982931674247240623063334781529511973585977522269522704997379194673181703247780179146749499072297334876619475914747479522310651303344623434565831770309615574478274456549054332451773452773119453059618433160299319070430295124113199473337940505806777950838270849
+e = 641747
+c = 730024611795626517480532940587152891926416120514706825368440230330259913837764632826884065065554839415540061752397144140563698277864414584568812699048873820551131185796851863064509294123861487954267708318027370912496252338232193619491860340395824180108335802813022066531232025997349683725357024257420090981323217296019482516072036780365510855555146547481407283231721904830868033930943
+phi=p**4*(p-1)
+assert(phi%e==0)
+assert(p**5==n)
+
+def AMM(o, r, q):
+    start = time.time()
+
+    g = GF(q)
+    o = g(o)
+    p = g(random.randint(1, q))
+    while p ^ ((q-1) // r) == 1:
+        p = g(random.randint(1, q))
+    print(&#x27;[+] Find p:{}&#x27;.format(p))
+    t = 0
+    s = q - 1
+    while s % r == 0:
+        t += 1
+        s = s // r
+    print(&#x27;[+] Find s:{}, t:{}&#x27;.format(s, t))
+    k = 1
+    while (k * s + 1) % r != 0:
+        k += 1
+    alp = (k * s + 1) // r
+    print(&#x27;[+] Find alp:{}&#x27;.format(alp))
+    a = p ^ (r**(t-1) * s)
+    b = o ^ (r*alp - 1)
+    c = p ^ s
+    h = 1
+    for i in range(1, t):
+        d = b ^ (r^(t-1-i))
+        if d == 1:
+            j = 0
+        else:
+            print(&#x27;[+] Calculating DLP...&#x27;)
+            j = - discrete_log(d, a)
+            print(&#x27;[+] Finish DLP...&#x27;)
+        b = b * (c^r)^j
+        h = h * c^j
+        c = c^r
+    result = o^alp * h
+    end = time.time()
+    print(&quot;Finished in {} seconds.&quot;.format(end - start))
+    print(&#x27;Find one solution: {}&#x27;.format(result))
+    return result
+
+def onemod(p,r): 
+    t=p-2 
+    while pow(t,(p-1) // r,p)==1: 
+        t -= 1 
+    return pow(t,(p-1) // r,p) 
+
+def solution(p,root,e):  
+    g = onemod(p,e) 
+    may = set() 
+    for i in range(e): 
+        may.add(root * pow(g,i,p)%p) 
+    return may
+def union(x1, x2):
+    a1, m1 = x1
+    a2, m2 = x2
+    d = gmpy2.gcd(m1, m2)
+    assert (a2 - a1) % d == 0
+    p1,p2 = m1 // d,m2 // d
+    _,l1,l2 = gmpy2.gcdext(p1,p2)
+    k = -((a1 - a2) // d) * l1
+    lcm = gmpy2.lcm(m1,m2)
+    ans = (a1 + k * m1) % lcm
+    return ans,lcm
+
+
+def excrt(ai,mi):
+    tmp = zip(ai,mi)
+    return reduce(union, tmp)
+
+mp = AMM(c%p,e,p)
+    
+mps = solution(p,mp,e)
+for b0 in tqdm(mps):
+     b=int(b0)
+     assert(pow(b,e,p)==pow(c,1,p))
+     for i in range(2,6):
+         #print(i)
+         assert(pow(b,e,(p**(i-1)))==pow(c,1,(p**(i-1))))
+         t=int(c)-pow(b,e,p**i)
+         assert(t%(p**(i-1))==0)
+         t=int(GF(p)(t//(p**(i-1))))
+         a=int(GF(p)(t*b/(c*e)))
+         b+=a*(p**(i-1))
+     assert(pow(b,e,n)==pow(c,1,n))
+         
+     if b&quot;flag&quot; in long_to_bytes(b):
+         print(long_to_bytes(b)) </code></pre>
+<figure><img src="/assets/ctf/qwb7-online/qwb7-online-08.png" alt="第七届强网杯线上赛 截图 8" loading="lazy" width="1307" height="197"><figcaption>截图 8</figcaption></figure>
+<h2>SpeedUp</h2>
+<p>不知道咋算了，但是解数很多，直接找规律。</p>
+<p><a href="https://oeis.org/A244060/b244060.txt" target="_blank" rel="noopener noreferrer">https://oeis.org/A244060/b244060.txt</a></p>
+<figure><img src="/assets/ctf/qwb7-online/qwb7-online-09.png" alt="第七届强网杯线上赛 截图 9" loading="lazy" width="530" height="643"><figcaption>截图 9</figcaption></figure>
+<h2>Babyre</h2>
+<p>XTEA变体</p>
+<figure><img src="/assets/ctf/qwb7-online/qwb7-online-10.png" alt="第七届强网杯线上赛 截图 10" loading="lazy" width="1086" height="519"><figcaption>截图 10</figcaption></figure>
+<figure><img src="/assets/ctf/qwb7-online/qwb7-online-11.png" alt="第七届强网杯线上赛 截图 11" loading="lazy" width="632" height="107"><figcaption>截图 11</figcaption></figure>
+<p>直接解未出（不放重复的代码）</p>
+<p>动调发现数据有调整，key和数据变化</p>
+<pre><code class="language-c++">0x9523F2E0, 0x8ED8C293, 0x8668C393, 0xDDF250BC, 0x510E4499, 0x8C60BD44, 0x34DCABF2, 0xC10FD260
+
+E0 F2 23 95 93 C2 D8 8E  93 C3 68 86 BC 50 F2 DD 
+99 44 0E 51 44 BD 60 8C  F2 AB DC 34 60 D2 0F C1
+0xE0F22395 ,0x93C2D88E ,0x93C36886 ,0xBC50F2DD 99 44 0E 51 44 BD 60 8C F2 AB DC 34 60 D2 0F C1</code></pre>
+<pre><code class="language-c++">#include &lt;cstdint&gt;
+#include &lt;stdio.h&gt;
+
+
+
+uint8_t key[4]={0x62, 0x6F, 0x6D, 0x62};
+void encipher(uint32_t* v0,uint32_t* v1) {
+    unsigned int i;
+    uint32_t  sum=0x90508d47, delta=0x77BF7F99;
+    for(int i=0;i&lt;4;i++)
+    {
+        for (int j=0; j &lt; 33; j++) 
+        {
+            *v0 += (((*v1 &lt;&lt; 5) ^ (*v1 &gt;&gt; 4)) + *v1) ^ (sum + key[sum &amp; 3])^sum;
+            *v1 += (((*v0 &lt;&lt; 5) ^ (*v0 &gt;&gt; 4)) + *v0) ^ (sum + key[(sum&gt;&gt;11) &amp; 3]);
+            sum-=delta;
+        }
+        
+    }
+}
+
+void decipher(uint32_t* v0,uint32_t* v1) {
+    int i;
+    uint32_t  sum=0x90508d47, delta=0x77BF7F99;
+    for(int i=0;i&lt;4;i++)
+    {
+        for (int j=0; j &lt; 33; j++) 
+        {
+             sum-=delta;
+        }
+        
+    }
+    for(int i=3;i&gt;=0;i--)
+    {
+        for (int j=32; j &gt;= 0; j--) 
+        {
+            sum+=delta;
+            *v1 -= (((*v0 &lt;&lt; 5) ^ (*v0 &gt;&gt; 4)) + *v0) ^ (sum + key[(sum&gt;&gt;11) &amp; 3]);
+            *v0 -= (((*v1 &lt;&lt; 5) ^ (*v1 &gt;&gt; 4)) + *v1) ^ (sum + key[sum &amp; 3])^sum;
+        }
+        
+    }
+}
+
+//uint32_t test[4]={0x9523F2E0, 0x8ED8C293, 0x8668C393, 0xDDF250BC  };
+uint32_t test[8]={0x9523F2E0, 0x8ED8C293, 0x8668C393, 0xDDF250BC, 0x510E4499, 0x8C60BD44, 0x34DCABF2, 0xC10FD260};
+
+int main()
+{
+    for(int i=0;i&lt;4;i++)
+    {
+        printf(&quot;%08x &quot;,test[i]);
+    }    
+    printf(&quot;\n&quot;);
+    //encipher(&amp;test[0],&amp;test[1]);
+    decipher(&amp;test[0],&amp;test[1]);
+    decipher(&amp;test[2],&amp;test[3]);
+    decipher(&amp;test[4],&amp;test[5]);
+    decipher(&amp;test[6],&amp;test[7]);
+
+    for(int i=0;i&lt;32;i++)
+    {
+        printf(&quot;%c&quot;,((char*)test)[i]);
+    }    
+    printf(&quot;\n&quot;);
+}</code></pre>
+<figure><img src="/assets/ctf/qwb7-online/qwb7-online-12.png" alt="第七届强网杯线上赛 截图 12" loading="lazy" width="402" height="60"><figcaption>截图 12</figcaption></figure>
+<h2>Hello Spring</h2>
+<p>审计代码和配置文件，发现明显的pebble模板相关漏洞（x指定模板名，模板位于/tmp目录下）：</p>

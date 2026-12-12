@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang='zh-CN'>
+
+<head>
+  <meta name="generator" content="Hexo 5.4.0">
+  <meta charset="utf-8">
+  
+
+  <meta http-equiv='x-dns-prefetch-control' content='on' />
+  <link rel='dns-prefetch' href='https://cdn.jsdelivr.net'>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+  <meta name="HandheldFriendly" content="True" >
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+  <title>中学数学、P or S、Timing - CTF</title>
+
+  
+    <meta name="description" content="NepCTF · 出题人题解的题解。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="中学数学、P or S、Timing">
+<meta property="og:url" content="https://zuni-w.github.io/ctf/record/nepctf-2022-crypto/">
+<meta property="og:site_name" content="CTF">
+<meta property="og:description" content="NepCTF · 出题人题解的题解。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-11T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T00:00:00.000Z">
+<meta property="article:author" content="Zuni">
+<meta property="article:tag" content="CTF">
+<meta name="twitter:card" content="summary">
+  
+  
+
+  <!-- feed -->
+  
+
+  
+    
+<link rel="stylesheet" href="/ctf/css/main.css">
+
+  
+
+  
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/ctf.css">
+</head>
+
+<body>
+  
+
+
+  <div class='l_body' id='start'>
+    <aside class='l_left'>
+    
+
+<header class='header'>
+  <div class='logo-wrap'>
+  
+  
+    <a class='title' href='/ctf/'>
+      CTF
+    </a>
+  
+</div>
+
+  <nav class="menu dis-select"><a class="nav-item" href="/">学术主页 ↗</a><a class="nav-item active" href="/ctf/">CTF</a><a class="nav-item" href="/ctf/archives/">归档</a><a class="nav-item" href="/ctf/about/">关于</a></nav>
+</header>
+
+<div class='widgets'>
+  
+    
+      
+      
+<div class="widget-wrap" id="toc"><div class="widget-header h4 dis-select"><span class="name">本文目录</span></div><div class="widget-body fs14 post"><div class="doc-tree active"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#中学数学"><span class="toc-text">中学数学</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#碎碎念"><span class="toc-text">碎碎念</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#p-or-s"><span class="toc-text">P or S</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#碎碎念-2"><span class="toc-text">碎碎念</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#timing"><span class="toc-text">Timing</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#碎碎念-3"><span class="toc-text">碎碎念</span></a></li></ol></li></ol></div></div></div>
+
+    
+  
+</div>
+
+
+    </aside>
+    <div class='l_main'>
+      
+
+      
+
+
+  <div class='bread-nav fs12'>
+  
+    
+    <div id='breadcrumb'>
+    <a class='cap breadcrumb' href='/ctf/'>主页</a>
+    <span class="sep"></span>
+    <a class='cap breadcrumb' href='/ctf/record/'>CTF 档案</a>
+    <span class="sep"></span>
+    题解
+  </div>
+  <div id='post-meta'>
+    发布于&nbsp;<time datetime='2026-12-11T00:00:00.000Z'>2026-12-11</time>
+  </div>
+  
+  </div>
+
+
+<article class='content md post ctf'>
+<h1 class="article-title"><span>中学数学、P or S、Timing</span></h1>
+<p class="ctf-meta">NepCTF · 出题人题解 · <time datetime="2022-07">2022-07</time> · 整理自 本人飞书文档《Nepctf cry WP part2》 · <a href="/ctf/record/">返回 CTF 档案</a></p>
+<p class="ctf-blurb">给 NepCTF 密码题写的官方题解（下半部分），这里原样搬入。</p>
+<div class="ctf-body">
+<h2 id="中学数学">中学数学</h2>
+<p>已知q=next_prime(p+(p&gt;&gt;500)),则<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi><mo>&#x0003D;</mo><mi>&#x0230A;</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mn>2</mn><mrow><mn>500</mn></mrow></msup></mrow></mfrac><mo stretchy="false">&#x00029;</mo><mi>p</mi><mi>&#x0230B;</mi><mo>&#x0002B;</mo><mi>r</mi></mrow></math></span>,其中r是满足q为素数的最小整数，<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi><mo>&#x0003D;</mo><mi>p</mi><mi>q</mi><mo>&#x0003D;</mo><mi>&#x0230A;</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mn>2</mn><mrow><mn>500</mn></mrow></msup></mrow></mfrac><mo stretchy="false">&#x00029;</mo><msup><mi>p</mi><mn>2</mn></msup><mi>&#x0230B;</mi><mo>&#x0002B;</mo><mi>r</mi><mi>p</mi></mrow></math></span>,于是<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x0230A;</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mn>2</mn><mrow><mn>500</mn></mrow></msup></mrow></mfrac><mo stretchy="false">&#x00029;</mo><mi>n</mi><mi>&#x0230B;</mi><mo>&#x0003D;</mo><mi>&#x0230A;</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mn>2</mn><mrow><mn>500</mn></mrow></msup></mrow></mfrac><mo stretchy="false">&#x00029;</mo><mi>p</mi><msup><mi>&#x0230B;</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mi>&#x0230A;</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mn>2</mn><mrow><mn>500</mn></mrow></msup></mrow></mfrac><mo stretchy="false">&#x00029;</mo><mi>r</mi><mi>p</mi><mi>&#x0230B;</mi><mo>&#x0003E;</mo><mi>&#x0230A;</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mn>2</mn><mrow><mn>500</mn></mrow></msup></mrow></mfrac><mo stretchy="false">&#x00029;</mo><mi>p</mi><msup><mi>&#x0230B;</mi><mn>2</mn></msup></mrow></math></span></p>
+<p>又有</p>
+<p><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x0230A;</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mn>2</mn><mrow><mn>500</mn></mrow></msup></mrow></mfrac><mo stretchy="false">&#x00029;</mo><mi>n</mi><mi>&#x0230B;</mi><mo>&#x0003D;</mo><mi>&#x0230A;</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mn>2</mn><mrow><mn>500</mn></mrow></msup></mrow></mfrac><mo stretchy="false">&#x00029;</mo><mi>p</mi><msup><mi>&#x0230B;</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mi>&#x0230A;</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mn>2</mn><mrow><mn>500</mn></mrow></msup></mrow></mfrac><mo stretchy="false">&#x00029;</mo><mi>r</mi><mi>p</mi><mi>&#x0230B;</mi><mo>&#x0003C;</mo><mi>&#x0230A;</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mn>2</mn><mrow><mn>500</mn></mrow></msup></mrow></mfrac><mo stretchy="false">&#x00029;</mo><mi>p</mi><msup><mi>&#x0230B;</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mi>&#x0230A;</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mn>2</mn><mrow><mn>500</mn></mrow></msup></mrow></mfrac><mo stretchy="false">&#x00029;</mo><mi>r</mi><mi>p</mi><mi>&#x0230B;</mi><mo>&#x0002B;</mo><mn>2</mn><mi>&#x0230A;</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mn>2</mn><mrow><mn>500</mn></mrow></msup></mrow></mfrac><mo stretchy="false">&#x00029;</mo><mi>r</mi><mi>p</mi><mi>&#x0230B;</mi><mo>&#x0002B;</mo><msup><mi>r</mi><mn>2</mn></msup><mo>&#x0003D;</mo><msup><mi>q</mi><mn>2</mn></msup></mrow></math></span></p>
+<p>所以</p>
+<p><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x0230A;</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mn>2</mn><mrow><mn>500</mn></mrow></msup></mrow></mfrac><mo stretchy="false">&#x00029;</mo><mi>p</mi><mi>&#x0230B;</mi><mo>&#x0003C;</mo><msqrt><mrow><mi>&#x0230A;</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mn>2</mn><mrow><mn>500</mn></mrow></msup></mrow></mfrac><mo stretchy="false">&#x00029;</mo><mi>n</mi><mi>&#x0230B;</mi></mrow></msqrt><mo>&#x0003C;</mo><mi>&#x0230A;</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mn>2</mn><mrow><mn>500</mn></mrow></msup></mrow></mfrac><mo stretchy="false">&#x00029;</mo><mi>p</mi><mi>&#x0230B;</mi><mo>&#x0002B;</mo><mi>r</mi></mrow></math></span></p>
+<p>即</p>
+<p><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi><mo>&#x02212;</mo><mi>r</mi><mo>&#x0003C;</mo><msqrt><mrow><mi>&#x0230A;</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mn>2</mn><mrow><mn>500</mn></mrow></msup></mrow></mfrac><mo stretchy="false">&#x00029;</mo><mi>n</mi><mi>&#x0230B;</mi></mrow></msqrt><mo>&#x0003C;</mo><mi>q</mi></mrow></math></span></p>
+<p>所以<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi><mo>&#x0003D;</mo><mi>n</mi><mi>e</mi><mi>x</mi><mi>t</mi><mi>&#x0005F;</mi><mi>p</mi><mi>r</mi><mi>i</mi><mi>m</mi><mi>e</mi><mo stretchy="false">&#x00028;</mo><msqrt><mrow><mi>&#x0230A;</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002B;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mn>2</mn><mrow><mn>500</mn></mrow></msup></mrow></mfrac><mo stretchy="false">&#x00029;</mo><mi>n</mi><mi>&#x0230B;</mi></mrow></msqrt><mo stretchy="false">&#x00029;</mo></mrow></math></span></p>
+<p>得到了无需爆破的形式。</p>
+<p>但注意到next_prime算法的本质逻辑即是通过不断枚举奇数判断是否为素数，而这里n的分解保证了其必为素数，再判断素数的话属于是多此一举（浪费计算资源），所以我们可以根据素数分布公式或next_prime的方案向下枚举，得到唯一分解即可。</p>
+<h3 id="碎碎念">碎碎念</h3>
+<p>无脑爆破真的非常不优雅。希望在爆破时理解原因，做好定界，分析剪枝。</p>
+<h2 id="p-or-s">P or S</h2>
+<p>Pbox可以对应一个binary矩阵P</p>
+<p>所以加密过程可以写成：</p>
+<p><span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mo>&#x0003D;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>P</mi><mo stretchy="false">&#x00028;</mo><mi>P</mi><mi>m</mi><mo>&#x0002B;</mo><mi>k</mi><mn>0</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>k</mi><mn>1</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>k</mi><mn>2</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>k</mi><mn>3</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>k</mi><mn>4</mn><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>k</mi><mn>5</mn><mo>&#x0003D;</mo><msup><mi>P</mi><mn>6</mn></msup><mi>m</mi><mo>&#x0002B;</mo><mo>&#x02211;</mo><msup><mi>P</mi><mi>i</mi></msup><msub><mi>k</mi><mrow><mn>5</mn><mo>&#x02212;</mo><mi>i</mi></mrow></msub></mrow></math></span></p>
+<p>已知一组明密文对即可计算出<span class="math"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02211;</mo><msup><mi>P</mi><mi>i</mi></msup><msub><mi>k</mi><mrow><mn>5</mn><mo>&#x02212;</mo><mi>i</mi></mrow></msub></mrow></math></span>，对应求解即可。</p>
+<h3 id="碎碎念-2">碎碎念</h3>
+<p>本题考察的是已知明文攻击和语意安全模型。看wp发现有的朋友“还原了key”，请自行反思究竟是找出了一组可行key，还是还原了原先的那组key。这二者又是否有区别呢？</p>
+<h2 id="timing">Timing</h2>
+<p>侧信道，可以通过减法设置比特反转，对于比特串"1"+x*"0",如果我们减去一个"1"+y*"0"，本结构无后效性，可以得到(x-y-1)*1+y*"0"，这时时间就就会增加time(y)=(x-y-2)*0.1s，所以每次猜测一个y，我们都可以根据回显的时间预测(y1=time*10+y+2)==x，从而消掉一个1。而本结构无后效性，所以理想中我们可以在2*count(1)次中找出结果。</p>
+<p>但因为环境不稳定，所以会有一定量的不好处理的误差情况，又因为采样的基本原则，所以最终放了三倍即60次给大家手动打（本人手动打了小30遍，懒得写脚本）。</p>
+<h3 id="碎碎念-3">碎碎念</h3>
+<ol>
+<li>有师傅推导了分段爆破的表达式并根据我的附件提供的次数选择了界。可以，但太无脑了，另外附件给了100次尝试但因为改docker，最后只给了60次，所以你的脚本有运气成分。</li>
+<li>另外还有师傅利用了0.1*count(1)+0.01*bitlen(sk)==time(0)，count(1)==8，但事实上，在真正跑的时候随着sk变长，还会有个非常明显的时间误差，所以在sk长度较长时模型是失准的；另一方面，count(1)其实是&lt;=8，因为有选中两个相同数使得相加进位的情况出现，只是因为我给的bitcountmax较小，所以概率较小罢了。</li>
+</ol>
+<p>以上碎碎念主要就是说明了一个问题：侧信道是一门工科，数据采样分析和建模虽然很直观，但不能跟数学上一样太理想化。希望大家可以使用科学的采样方案（比如多次采样确定基准）和尽可能逼近界的模型（不仰仗外部宽限）。追求极致嘛。</p>
+</div>
+
+</article>
+
+<div class="related-wrap" id="read-next"><section class="header cap theme"><span>接下来阅读</span></section><section class="body"><div class="post-title h2"><a href="/ctf/record/">CTF 档案</a></div></section></div>
+
+
+
+
+
+
+
+
+      
+<footer class="page-footer fs12"><hr><div><p>本博客所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可协议，转载请注明出处。</p>
+<p>本站由 <a href="/">Zuni · 王超然</a> 创建，使用 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.1.0">Stellar</a> 作为主题。</p>
+</div></footer>
+
+      <div class='float-panel mobile-only blur' style='display:none'>
+  <button type='button' class='sidebar-toggle mobile' onclick='sidebar.toggle()'>
+    <svg class="icon" style="width: 1em; height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="15301"><path d="M566.407 808.3c26.9-0.1 49.3-20.8 51.6-47.6-1.9-27.7-23.9-49.7-51.6-51.6h-412.6c-28.2-1.4-52.6 19.5-55.5 47.6 2.3 26.8 24.6 47.5 51.6 47.6h416.5v4z m309.3-249.9c26.9-0.1 49.3-20.8 51.6-47.6-2.2-26.8-24.6-47.5-51.6-47.6h-721.9c-27.7-2.8-52.5 17.4-55.3 45.1-0.1 0.8-0.1 1.7-0.2 2.5 0.9 27.2 23.6 48.5 50.7 47.6H875.707z m-103.1-245.9c26.9-0.1 49.3-20.8 51.6-47.6-0.4-28.3-23.2-51.1-51.5-51.6h-618.9c-29.5-1.1-54.3 21.9-55.5 51.4v0.2c1.4 27.8 25.2 49.2 53 47.8 0.8 0 1.7-0.1 2.5-0.2h618.8z" p-id="15302"></path><path d="M566.407 808.3c26.9-0.1 49.3-20.8 51.6-47.6-1.9-27.7-23.9-49.7-51.6-51.6h-412.6c-28.2-1.4-52.6 19.5-55.5 47.6 1.9 27.7 23.9 49.7 51.6 51.6h416.5z m309.3-249.9c26.9-0.1 49.3-20.8 51.6-47.6-2.2-26.8-24.6-47.5-51.6-47.6h-721.9c-27.7-2.8-52.5 17.4-55.3 45.1-0.1 0.8-0.1 1.7-0.2 2.5 0.9 27.2 23.6 48.5 50.7 47.6H875.707z m-103.1-245.9c26.9-0.1 49.3-20.8 51.6-47.6-0.4-28.3-23.2-51.1-51.5-51.6h-618.9c-29.5-1.1-54.3 21.9-55.5 51.4v0.2c1.4 27.8 25.2 49.2 53 47.8 0.8 0 1.7-0.1 2.5-0.2h618.8z" p-id="15303"></path></svg>
+  </button>
+</div>
+
+    </div>
+  </div>
+  <div class='scripts'>
+    <script type="text/javascript">
+  stellar = {
+    // 懒加载 css https://github.com/filamentgroup/loadCSS
+    loadCSS: (href, before, media, attributes) => {
+      var doc = window.document;
+      var ss = doc.createElement("link");
+      var ref;
+      if (before) {
+        ref = before;
+      } else {
+        var refs = (doc.body || doc.getElementsByTagName("head")[0]).childNodes;
+        ref = refs[refs.length - 1];
+      }
+      var sheets = doc.styleSheets;
+      if (attributes) {
+        for (var attributeName in attributes) {
+          if (attributes.hasOwnProperty(attributeName)) {
+            ss.setAttribute(attributeName, attributes[attributeName]);
+          }
+        }
+      }
+      ss.rel = "stylesheet";
+      ss.href = href;
+      ss.media = "only x";
+      function ready(cb) {
+        if (doc.body) {
+          return cb();
+        }
+        setTimeout(function () {
+          ready(cb);
+        });
+      }
+      ready(function () {
+        ref.parentNode.insertBefore(ss, before ? ref : ref.nextSibling);
+      });
+      var onloadcssdefined = function (cb) {
+        var resolvedHref = ss.href;
+        var i = sheets.length;
+        while (i--) {
+          if (sheets[i].href === resolvedHref) {
+            return cb();
+          }
+        }
+        setTimeout(function () {
+          onloadcssdefined(cb);
+        });
+      };
+      function loadCB() {
+        if (ss.addEventListener) {
+          ss.removeEventListener("load", loadCB);
+        }
+        ss.media = media || "all";
+      }
+      if (ss.addEventListener) {
+        ss.addEventListener("load", loadCB);
+      }
+      ss.onloadcssdefined = onloadcssdefined;
+      onloadcssdefined(loadCB);
+      return ss;
+    },
+
+    // 从 butterfly 和 volantis 获得灵感
+    loadScript: (src, opt) => new Promise((resolve, reject) => {
+      var script = document.createElement('script')
+      script.src = src
+      if (opt) {
+        for (let key of Object.keys(opt)) {
+          script[key] = opt[key]
+        }
+      } else {
+        // 默认异步，如果需要同步，第二个参数传入 {} 即可
+        script.async = true
+      }
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    }),
+
+    // https://github.com/jerryc127/hexo-theme-butterfly
+    jQuery: (fn) => {
+      if (typeof jQuery === 'undefined') {
+        stellar.loadScript(stellar.plugins.jQuery).then(fn)
+      } else {
+        fn()
+      }
+    }
+  };
+  stellar.github = 'https://github.com/xaoxuu/hexo-theme-stellar/tree/1.1.0';
+  stellar.config = {
+    date_suffix: {
+      just: '刚刚',
+      min: '分钟前',
+      hour: '小时前',
+      day: '天前',
+      month: '个月前',
+    },
+  };
+
+  // required plugins (only load if needs)
+  stellar.plugins = {
+    jQuery: 'https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js',
+    sitesjs: '/ctf/js/plugins/sites.js',
+    friendsjs: '/ctf/js/plugins/friends.js',
+  };
+
+  // optional plugins
+  if ('true' == 'true') {
+    stellar.plugins.lazyload = Object.assign({"enable":true,"js":"https://cdn.jsdelivr.net/npm/vanilla-lazyload@17.3.1/dist/lazyload.min.js","transition":"blur"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.swiper = Object.assign({"enable":true,"css":"https://unpkg.com/swiper/swiper-bundle.min.css","js":"https://unpkg.com/swiper/swiper-bundle.min.js"});
+  }
+  if ('' == 'true') {
+    stellar.plugins.scrollreveal = Object.assign({"enable":null,"js":"https://cdn.jsdelivr.net/npm/scrollreveal@4.0.9/dist/scrollreveal.min.js","distance":"8px","duration":500,"interval":100,"scale":1});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.preload = Object.assign({"enable":true,"service":"flying_pages","instant_page":"https://cdn.jsdelivr.net/gh/volantis-x/cdn-volantis@4.1.2/js/instant_page.js","flying_pages":"https://cdn.jsdelivr.net/gh/gijo-varghese/flying-pages@2.1.2/flying-pages.min.js"});
+  }
+</script>
+
+<!-- required -->
+
+  
+<script src="/ctf/js/main.js" async></script>
+
+
+
+<!-- optional -->
+
+
+
+<!-- inject -->
+
+
+  </div>
+</body>
+</html>

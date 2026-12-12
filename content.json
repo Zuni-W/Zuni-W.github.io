@@ -1,0 +1,93 @@
+{
+  "updated": "2026-11-23",
+  "email": "chaoranwang@mail.sdu.edu.cn",
+  "orcid": "0009-0002-1812-9868",
+  "news": [
+    {
+      "date": "2026",
+      "zh": "《Breaking the Area Limit of Composable Gadgets》发表于 TCHES 2026(4)，研究任意阶线性面积开销的可组合硬件掩码。",
+      "en": "Breaking the Area Limit of Composable Gadgets appeared in TCHES 2026(4), studying composable hardware masking with linear area overhead at arbitrary order.",
+      "url": "https://doi.org/10.46586/tches.v2026.i4.237-264"
+    },
+    {
+      "date": "2026",
+      "zh": "《Improving Skipping Fault Correction Attacks on Randomized Dilithium via MILP》发表于 SAC 2026。",
+      "en": "Improving Skipping Fault Correction Attacks on Randomized Dilithium via MILP appeared at SAC 2026.",
+      "url": "https://sacworkshop.org/SAC26/preproceedings/SAC2026_2-final12.pdf"
+    },
+    {
+      "date": "2025",
+      "zh": "获山东大学研究生校长奖与国家奖学金。",
+      "en": "Received the Shandong University President’s Award for Master’s Students and the National Scholarship."
+    }
+  ],
+  "service": [
+    {
+      "venue": "ISCAS 2027",
+      "zh": "会议审稿人",
+      "en": "Conference reviewer"
+    }
+  ],
+  "publications": [
+    {
+      "title": "Breaking the Area Limit of Composable Gadgets: High-Order Hardware Masking Circuits with O(d) Area Overhead",
+      "authors": "C. Wang, M. Wang, L. Wu, G. Liu, Y. Fan",
+      "venue": "TCHES 2026(4)",
+      "pages": "237–264",
+      "url": "https://doi.org/10.46586/tches.v2026.i4.237-264",
+      "first": true,
+      "zh": "设计任意阶安全下具有线性面积开销的可组合硬件掩码构件。",
+      "en": "Composable hardware masking gadgets with linear area overhead at arbitrary security order."
+    },
+    {
+      "title": "Pushing the Area Limit of Composable Gadgets: Low-Area Hardware Masked Circuits with Fewer Sources of Randomness",
+      "authors": "C. Wang, M. Wang, G. Liu, L. Wu, Y. Fan",
+      "venue": "TCHES 2025(4)",
+      "pages": "92–117",
+      "url": "https://doi.org/10.46586/tches.v2025.i4.92-117",
+      "first": true,
+      "zh": "基于环形电路结构优化掩码实现，降低面积与随机数开销。",
+      "en": "Ring-based masked circuits that reduce hardware area and randomness requirements."
+    },
+    {
+      "title": "Improving Skipping Fault Correction Attacks on Randomized Dilithium via MILP",
+      "authors": "H. Ouyang, C. Wang, G. Liu, L. Wu, M. Wang, Y. Fan",
+      "venue": "SAC 2026",
+      "url": "https://sacworkshop.org/SAC26/preproceedings/SAC2026_2-final12.pdf",
+      "zh": "提出选题并指导学生，使用 MILP 减少随机化 Dilithium 密钥恢复所需的故障数量。",
+      "en": "Problem initiator and student supervisor; MILP-based key recovery with fewer faults."
+    },
+    {
+      "title": "Amortizing Randomness Cost: Efficient Masked Implementation of SDitH Signatures with Common Shares",
+      "authors": "G. Liu, W. Wang, L. Wu, C. Wang, Y. Fan, J. Wang, M. Wang",
+      "venue": "USENIX Security 2026",
+      "pages": "517–531",
+      "url": "https://www.usenix.org/conference/usenixsecurity26/presentation/liu-guowei",
+      "zh": "提出数乘构件，利用共享分量上的线性操作摊薄掩码 SDitH 签名的随机数开销。",
+      "en": "A scalar-multiplication gadget that amortizes randomness in masked SDitH signatures."
+    },
+    {
+      "title": "Low-Latency Low-Randomness First-Order OPINI Gadgets and Their Formal Verification",
+      "venue": "TCHES 2026(4)",
+      "pages": "522–548",
+      "url": "https://doi.org/10.46586/tches.v2026.i4.522-548",
+      "zh": "提供高速采集平台，提供反例、指导证明。",
+      "en": "Provided the high-speed acquisition platform, the counterexamples and guidance on the proofs."
+    },
+    {
+      "title": "A Mirrored-Circuits Approach for Low-Latency and Low-Randomness Composable PINI Gadgets",
+      "venue": "TCHES 2026(1)",
+      "pages": "26–52",
+      "url": "https://doi.org/10.46586/tches.v2026.i1.26-52",
+      "zh": "提供高速采集平台，提供反例、指导证明。",
+      "en": "Provided the high-speed acquisition platform, the counterexamples and guidance on the proofs."
+    },
+    {
+      "title": "A Fast Search Method for 3-Share Second-Order Masking Schemes for Lightweight S-Boxes",
+      "venue": "IET Information Security · 2025",
+      "url": "https://doi.org/10.1049/ise2/9155041",
+      "zh": "提供高速采集平台，提供反例、指导证明。",
+      "en": "Provided the high-speed acquisition platform, the counterexamples and guidance on the proofs."
+    }
+  ]
+}

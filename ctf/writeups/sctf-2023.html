@@ -1,0 +1,11 @@
+<h2>全频带阻塞干扰（下）</h2>
+<p>码风不敢恭维……</p>
+<p>给出第二波提示之后了解到是全部的插线板密钥，剩下就是硬爆，但爆破发现解不出。负负得正了一下，发现在给转子自由转动权限之后出现了莫名的一组解，测算了一下成功的概率是130^3/25^18=1.5e-19，所以应该不是我错了。</p>
+<p>仔细查看转子，发现是原装enigma机，所以想起cyberchef，用cyberchef提供的bombe和enigma多次尝试，发现能找到满足已知明密文对的，但结果并不能。虽然跟出题人确认过多次加密过程是不是分开的，但还是福至心灵吧密文跟在后边试了下，这下出了（）。</p>
+<figure><img src="/assets/ctf/sctf-2023/sctf-2023-01.png" alt="SCTF 2023 截图 1" loading="lazy" width="1920" height="870"><figcaption>截图 1</figcaption></figure>
+<figure><img src="/assets/ctf/sctf-2023/sctf-2023-02.png" alt="SCTF 2023 截图 2" loading="lazy" width="1920" height="870"><figcaption>截图 2</figcaption></figure>
+<h2>Rango</h2>
+<p class="fragment">注意到Sbox是线性的，所以整个加密没有非线性部件，可知加密函数关于密钥和明文是仿射的，于是计算128bits和0对应的结果，计算仿射变换然后尝试就行了。</p>
+<p>需要注意的是原来是cbc，改成ecb会方便一些，可以主要看第二个块的对应，然后以第三个块作为仿射变换2选1的依据。</p>
+<p>得到密钥b'K\xf9S\x02*o\x0f\x02?34\xa6\xdf~\xda\xf0'</p>
+<figure><img src="/assets/ctf/sctf-2023/sctf-2023-03.png" alt="SCTF 2023 截图 3" loading="lazy" width="1048" height="305"><figcaption>截图 3</figcaption></figure>

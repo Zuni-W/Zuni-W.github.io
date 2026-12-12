@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang='zh-CN'>
+
+<head>
+  <meta name="generator" content="Hexo 5.4.0">
+  <meta charset="utf-8">
+  
+
+  <meta http-equiv='x-dns-prefetch-control' content='on' />
+  <link rel='dns-prefetch' href='https://cdn.jsdelivr.net'>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+  <meta name="HandheldFriendly" content="True" >
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+  <title>CTF 档案 - CTF</title>
+
+  
+    <meta name="description" content="王超然的 CTF 参赛记录：随 HASHTEAM 与 Nepnep 参加的比赛、成绩与当年的题解。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CTF 档案">
+<meta property="og:url" content="https://zuni-w.github.io/ctf/record/">
+<meta property="og:site_name" content="CTF">
+<meta property="og:description" content="王超然的 CTF 参赛记录：随 HASHTEAM 与 Nepnep 参加的比赛、成绩与当年的题解。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-11T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T00:00:00.000Z">
+<meta property="article:author" content="Zuni">
+<meta property="article:tag" content="CTF">
+<meta name="twitter:card" content="summary">
+  
+  
+
+  <!-- feed -->
+  
+
+  
+    
+<link rel="stylesheet" href="/ctf/css/main.css">
+
+  
+
+  
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/ctf.css">
+</head>
+
+<body>
+  
+
+
+  <div class='l_body' id='start'>
+    <aside class='l_left'>
+    
+
+<header class='header'>
+  <div class='logo-wrap'>
+  
+  
+    <a class='title' href='/ctf/'>
+      CTF
+    </a>
+  
+</div>
+
+  <nav class="menu dis-select"><a class="nav-item" href="/">学术主页 ↗</a><a class="nav-item active" href="/ctf/">CTF</a><a class="nav-item" href="/ctf/archives/">归档</a><a class="nav-item" href="/ctf/about/">关于</a></nav>
+</header>
+
+<div class='widgets'>
+  
+    
+      
+      
+<div class="widget-wrap" id="toc"><div class="widget-header h4 dis-select"><span class="name">本文目录</span></div><div class="widget-body fs14 post"><div class="doc-tree active"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#比赛记录"><span class="toc-text">比赛记录</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#第十四届全国大学生信息安全竞赛-创新实践能力赛半决赛"><span class="toc-text">第十四届全国大学生信息安全竞赛 · 创新实践能力赛半决赛</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#l3hctf-2021"><span class="toc-text">L3HCTF 2021</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#第四届广东强网杯-个人决赛"><span class="toc-text">第四届广东强网杯 · 个人决赛</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#susctf-2022"><span class="toc-text">SUSCTF 2022</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#看雪-2022-kctf-春季赛"><span class="toc-text">看雪·2022 KCTF 春季赛</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#第十五届全国大学生信息安全竞赛-创新实践能力赛"><span class="toc-text">第十五届全国大学生信息安全竞赛 · 创新实践能力赛</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#第六届华为-hws-硬件安全冬令营"><span class="toc-text">第六届华为 HWS 硬件安全冬令营</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#第七届-xctf-国际网络攻防联赛总决赛"><span class="toc-text">第七届 XCTF 国际网络攻防联赛总决赛</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#sctf-2023"><span class="toc-text">SCTF 2023</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#wmctf-2023"><span class="toc-text">WMCTF 2023</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#看雪-2023-kctf-年度赛"><span class="toc-text">看雪·2023 KCTF 年度赛</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#第七届-强网杯-全国网络安全挑战赛-线上赛"><span class="toc-text">第七届“强网杯”全国网络安全挑战赛 · 线上赛</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#第七届-强网杯-全国网络安全挑战赛-线下赛"><span class="toc-text">第七届“强网杯”全国网络安全挑战赛 · 线下赛</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#l3hctf-2024"><span class="toc-text">L3HCTF 2024</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#看雪-2024-kctf-秋季赛"><span class="toc-text">看雪·2024 KCTF 秋季赛</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#wmctf-2024"><span class="toc-text">WMCTF 2024</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#bytectf-2024"><span class="toc-text">ByteCTF 2024</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#第八届-强网杯-全国网络安全挑战赛-线上赛"><span class="toc-text">第八届“强网杯”全国网络安全挑战赛 · 线上赛</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#tpctf-2025"><span class="toc-text">TPCTF 2025</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#actf-2025"><span class="toc-text">ACTF 2025</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#题解"><span class="toc-text">题解</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#战队"><span class="toc-text">战队</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#hashteam-山东大学"><span class="toc-text">HASHTEAM · 山东大学</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#nepnep-联合战队"><span class="toc-text">Nepnep 联合战队</span></a></li></ol></li></ol></div></div></div>
+
+    
+  
+</div>
+
+
+    </aside>
+    <div class='l_main'>
+      
+
+      
+
+
+  <div class='bread-nav fs12'>
+  
+    
+    <div id='breadcrumb'>
+    <a class='cap breadcrumb' href='/ctf/'>主页</a>
+    <span class="sep"></span>
+    CTF 档案
+  </div>
+  <div id='post-meta'>
+    更新于&nbsp;<time datetime='2026-12-11T00:00:00.000Z'>2026-12-11</time>
+  </div>
+  
+  </div>
+
+
+<article class='content md post ctf'>
+<h1 class="article-title"><span>CTF 档案</span></h1>
+<p class="ctf-lead">密码 / 逆向选手，2020 — 2025。</p>
+<p>2020 年来到山东大学，参与 HASHTEAM 组建，主攻密码 / 逆向方向；后加入联合战队 Nepnep，曾任密码组负责人。</p><p>相比于赛场上的技术试炼，我更关注技术在前沿产业与教育的落地转化。21 年底在今高维密码做标准化梳理；22 年来到华为做芯片层面的逆向与密码分析，顺带在公司年赛为部门拿下 AI 题一血；23 年在保研本校后开始重回赛场，在强网杯 S7 靠密码与逆向拿到个人全国第 18 的成绩，同 Nepnep 进入线下赛，后转向密码硬件研究；24 年 WMCTF 最后一舞，带山东大学拿到 12 名的成绩退役，当年 CTFtime 团队全国排名第 10、全球第 167。现以顾问或发言人身份活跃在 HASHTEAM 幕后，希望还能为 CTF 或网络安全实践教育发挥一些余热。</p><p>在 CTF 的最后一题是恩尼格玛机，是我密码学的启蒙，密码分析的第一课，也是整个现代密码学的开端；而我冥冥之中也仍然在做密码机类似的东西，我依然相信，在这个依然是 enigma 的时代，总还有那么一条永不回头的线路，在等待我的发现。</p>
+<h2 id="比赛记录">比赛记录</h2>
+<div class="ctf-records"><div class="ctf-row"><time>2021.06</time><div><p class="ctf-team">HASH TEAM · 山东大学</p><h3 id="第十四届全国大学生信息安全竞赛-创新实践能力赛半决赛">第十四届全国大学生信息安全竞赛 · 创新实践能力赛半决赛</h3><p class="ctf-detail">团队赛</p></div><div class="ctf-result"><strong>二等奖</strong></div></div><div class="ctf-row"><time>2021.11</time><div><p class="ctf-team">Nepnep</p><h3 id="l3hctf-2021">L3HCTF 2021</h3><p class="ctf-detail">密码组负责人 · XCTF 第七届国际联赛分站赛 · 275 支队伍</p></div><div class="ctf-result"><strong>冠军</strong><a href="https://ctftime.org/event/1510/" target="_blank" rel="noopener noreferrer">CTFtime ↗</a></div></div><div class="ctf-row"><time>2021.11</time><div><p class="ctf-team">个人赛</p><h3 id="第四届广东强网杯-个人决赛">第四届广东强网杯 · 个人决赛</h3></div><div class="ctf-result"><strong>第 10 名</strong></div></div><div class="ctf-row"><time>2022.02</time><div><p class="ctf-team">Nepnep</p><h3 id="susctf-2022">SUSCTF 2022</h3><p class="ctf-detail">署名 5 题 · Tanner（Misc），large case、Ez_Pager_Tiper、SpecialCurve3、lnverseProblem（Crypto）· 307 支队伍</p></div><div class="ctf-result"><strong>第 9 名</strong><a href="https://ctftime.org/event/1566/" target="_blank" rel="noopener noreferrer">CTFtime ↗</a></div></div><div class="ctf-row"><time>2022.06</time><div><p class="ctf-team">Nepnep</p><h3 id="看雪-2022-kctf-春季赛">看雪·2022 KCTF 春季赛</h3><p class="ctf-detail">攻击方</p></div><div class="ctf-result"><strong>第 3 名</strong><a href="https://nepnep.team/#glory" target="_blank" rel="noopener noreferrer">战队荣誉榜 ↗</a></div></div><div class="ctf-row"><time>2022.09</time><div><p class="ctf-team">HASH TEAM · 山东大学</p><h3 id="第十五届全国大学生信息安全竞赛-创新实践能力赛">第十五届全国大学生信息安全竞赛 · 创新实践能力赛</h3><p class="ctf-detail">全国总决赛 · HASH TEAM 总排名第 44</p></div><div class="ctf-result"><strong>全国二等奖</strong><a href="http://www.ciscn.cn/announcement/view/276" target="_blank" rel="noopener noreferrer">官方公示 ↗</a></div></div><div class="ctf-row"><time>2023.01</time><div><h3 id="第六届华为-hws-硬件安全冬令营">第六届华为 HWS 硬件安全冬令营</h3></div><div class="ctf-result"><strong>第一名</strong></div></div><div class="ctf-row"><time>2023.03</time><div><p class="ctf-team">Nepnep</p><h3 id="第七届-xctf-国际网络攻防联赛总决赛">第七届 XCTF 国际网络攻防联赛总决赛</h3><p class="ctf-detail">署名 2 题 · tsa、Three（Crypto）</p></div><div class="ctf-result"><strong>二等奖</strong><a href="https://nepnep.team/#glory" target="_blank" rel="noopener noreferrer">战队荣誉榜 ↗</a></div></div><div class="ctf-row"><time>2023.06</time><div><p class="ctf-team">Nepnep</p><h3 id="sctf-2023">SCTF 2023</h3><p class="ctf-detail">署名 2 题 · 全频带阻塞干扰（下）、Rango（Crypto）· 177 支队伍</p></div><div class="ctf-result"><strong>第 12 名</strong><a href="/ctf/record/sctf-2023/">题解 ↗</a><a href="https://ctftime.org/event/2021/" target="_blank" rel="noopener noreferrer">CTFtime ↗</a></div></div><div class="ctf-row"><time>2023.08</time><div><p class="ctf-team">Nepnep</p><h3 id="wmctf-2023">WMCTF 2023</h3><p class="ctf-detail">署名 2 题 · welcomesigner1、welcomesigner2（Crypto）· 30 支队伍</p></div><div class="ctf-result"><strong>第 6 名</strong><a href="/ctf/record/wmctf-2023/">题解 ↗</a><a href="https://ctftime.org/event/2061/" target="_blank" rel="noopener noreferrer">CTFtime ↗</a></div></div><div class="ctf-row"><time>2023.10</time><div><p class="ctf-team">Nepnep</p><h3 id="看雪-2023-kctf-年度赛">看雪·2023 KCTF 年度赛</h3><p class="ctf-detail">攻击方</p></div><div class="ctf-result"><strong>第 3 名</strong><a href="/ctf/record/kctf-2023-q2/">题解 ↗</a><a href="https://nepnep.team/#glory" target="_blank" rel="noopener noreferrer">战队荣誉榜 ↗</a></div></div><div class="ctf-row"><time>2023.12</time><div><p class="ctf-team">个人赛</p><h3 id="第七届-强网杯-全国网络安全挑战赛-线上赛">第七届“强网杯”全国网络安全挑战赛 · 线上赛</h3><p class="ctf-detail">完成大部分密码题，并协助部分逆向题</p></div><div class="ctf-result"><strong>个人全国第 18 名</strong><a href="/ctf/record/qwb7-online/">题解 ↗</a></div></div><div class="ctf-row"><time>2024.01</time><div><p class="ctf-team">Nepnep</p><h3 id="第七届-强网杯-全国网络安全挑战赛-线下赛">第七届“强网杯”全国网络安全挑战赛 · 线下赛</h3><p class="ctf-detail">任领队 · 与 ThTsod 合作，把一道异构密码题的 KoH 推到全场第三</p></div><div class="ctf-result"><strong>全国三等奖</strong><a href="/ctf/record/qwb7-final/">题解 ↗</a><a href="https://nepnep.team/#glory" target="_blank" rel="noopener noreferrer">战队荣誉榜 ↗</a></div></div><div class="ctf-row"><time>2024.02</time><div><p class="ctf-team">Nepnep</p><h3 id="l3hctf-2024">L3HCTF 2024</h3><p class="ctf-detail">署名 4 题 · End_of_Programming（Misc），babySPN revenge、can_you_guess_me、badrlwe（Crypto）· 317 支队伍</p></div><div class="ctf-result"><strong>第 7 名</strong><a href="/ctf/record/l3hctf-2024/">题解 ↗</a><a href="https://ctftime.org/event/2236/" target="_blank" rel="noopener noreferrer">CTFtime ↗</a></div></div><div class="ctf-row"><time>2024.08</time><div><p class="ctf-team">Nepnep</p><h3 id="看雪-2024-kctf-秋季赛">看雪·2024 KCTF 秋季赛</h3><p class="ctf-detail">攻击方</p></div><div class="ctf-result"><strong>第 1 名</strong><a href="https://nepnep.team/#glory" target="_blank" rel="noopener noreferrer">战队荣誉榜 ↗</a></div></div><div class="ctf-row"><time>2024.09</time><div><p class="ctf-team">HASHTEAM · 山东大学</p><h3 id="wmctf-2024">WMCTF 2024</h3><p class="ctf-detail">解出两道恩尼格玛机题 · 406 支队伍</p></div><div class="ctf-result"><strong>第 12 名</strong><a href="https://ctftime.org/event/2457/" target="_blank" rel="noopener noreferrer">CTFtime ↗</a></div></div><div class="ctf-row"><time>2024.09</time><div><p class="ctf-team">Nepnep</p><h3 id="bytectf-2024">ByteCTF 2024</h3><p class="ctf-detail">署名 1 题 · magic_lfsr（Crypto）</p></div><div class="ctf-result"><strong>第 8 名</strong><a href="/ctf/record/bytectf-2024/">题解 ↗</a><a href="https://nepnep.team/#glory" target="_blank" rel="noopener noreferrer">战队荣誉榜 ↗</a></div></div><div class="ctf-row"><time>2024.11</time><div><p class="ctf-team">Nepnep</p><h3 id="第八届-强网杯-全国网络安全挑战赛-线上赛">第八届“强网杯”全国网络安全挑战赛 · 线上赛</h3><p class="ctf-detail">署名 2 题 · traditional_game、apbq（Crypto）</p></div><div class="ctf-result"><strong>初赛第 3 名</strong><a href="/ctf/record/qwb8-online/">题解 ↗</a><a href="https://nepnep.team/#glory" target="_blank" rel="noopener noreferrer">战队荣誉榜 ↗</a></div></div><div class="ctf-row"><time>2025.03</time><div><p class="ctf-team">Nepnep</p><h3 id="tpctf-2025">TPCTF 2025</h3><p class="ctf-detail">署名 2 题 · randomized random、Encrypted chat（Crypto）· 337 支队伍</p></div><div class="ctf-result"><strong>第 5 名</strong><a href="/ctf/record/tpctf-2025/">题解 ↗</a><a href="https://ctftime.org/event/2645/" target="_blank" rel="noopener noreferrer">CTFtime ↗</a></div></div><div class="ctf-row"><time>2025.04</time><div><p class="ctf-team">Nepnep</p><h3 id="actf-2025">ACTF 2025</h3><p class="ctf-detail">署名 1 题 · easy_log（Crypto）</p></div><div class="ctf-result"><strong>第 5 名</strong><a href="https://nepnep.team/#glory" target="_blank" rel="noopener noreferrer">战队荣誉榜 ↗</a></div></div></div>
+<p class="ctf-note">只列本人实际参加并留下记录的比赛：每一行都有本人在战队看板上署名的题目、本人写的题解，或简历与荣誉材料为据。TQLCTF 2022（署名 Wizard）名次没有留档，未列入上表。两支战队的完整战绩包含其他队员，见下方战队一节。</p>
+<h2 id="题解">题解</h2>
+<ul class="ctf-writeups"><li><time>2025-03</time><span>TPCTF 2025 · <a href="/ctf/record/tpctf-2025/">randomized random、Encrypted chat ↗</a></span></li><li><time>2024-11</time><span>第八届“强网杯”线上赛 · <a href="/ctf/record/qwb8-online/">traditional_game、apbq ↗</a></span></li><li><time>2024-09</time><span>ByteCTF 2024 · <a href="/ctf/record/bytectf-2024/">magic_lfsr ↗</a></span></li><li><time>2024-02</time><span>L3HCTF 2024 · <a href="/ctf/record/l3hctf-2024/">can_you_guess_me 等三题 ↗</a></span></li><li><time>2024-01</time><span>第七届“强网杯”线下赛 · <a href="/ctf/record/qwb7-final/">FF24（KoH） ↗</a></span></li><li><time>2023-12</time><span>第七届“强网杯”线上赛 · <a href="/ctf/record/qwb7-online/">Discrete log、1515、BabyRSA、guess_game、not only rsa 等 ↗</a></span></li><li><time>2023-09-04</time><span>看雪·2023 KCTF 年度赛 · 第二题「CN星际基地」 · <a href="/ctf/record/kctf-2023-q2/">KCTF 第二题 Nepnep 题解 ↗</a></span></li><li><time>2023-08</time><span>WMCTF 2023 · <a href="/ctf/record/wmctf-2023/">welcomesigner 的故障分析 ↗</a></span></li><li><time>2023-08</time><span>NepCTF 2023 · 出题人题解 · <a href="/ctf/record/nepctf-2023-enigma/">bombe-Rejewski、Bombe-crib、recover（恩尼格玛机） ↗</a></span></li><li><time>2023-06</time><span>SCTF 2023 · <a href="/ctf/record/sctf-2023/">全频带阻塞干扰（下）、Rango ↗</a></span></li><li><time>2022-08</time><span>华为 HWS · <a href="/ctf/record/hws-2022/">easyRSA 与两道侧信道题 ↗</a></span></li><li><time>2022-07</time><span>NepCTF · 出题人题解 · <a href="/ctf/record/nepctf-2022-crypto/">中学数学、P or S、Timing ↗</a></span></li><li><time>2022</time><span>看雪·2022 KCTF 春季赛 · 第十一题 虫洞末世 · <a href="https://bbs.kanxue.com/thread-273159.htm" target="_blank" rel="noopener noreferrer">KCTF2022 春季赛 第十一题 虫洞末世 ↗</a></span></li><li><time>2022</time><span>看雪·2022 KCTF 春季赛 · 第十二题 尊严之战 · <a href="https://bbs.kanxue.com/thread-273206.htm" target="_blank" rel="noopener noreferrer">第十二题 尊严之战 Nep WP ↗</a></span></li><li><time>2021-10-12</time><span>第四届广东强网杯 · <a href="/ctf/2021/10/12/gdqwb2021/">gdqwb2021 ↗</a></span></li><li><time>2021-08-23</time><span>祥云杯 · HASH-TEAM 总第 58、高校组第 31 · <a href="/ctf/2021/08/23/xyb-WP/">xyb-WP ↗</a></span></li><li><time>2021-05-25</time><span>MTCTF · <a href="/ctf/2021/05/25/mtctf/">mtctf WP ↗</a></span></li><li><time>2021-05-16</time><span>全国大学生信息安全竞赛 · 半决赛 · <a href="/ctf/2021/05/16/ciscn-2021/">ciscn_2021 HASH-TEAM RE/cry WP ↗</a></span></li><li><time>2021-05-14</time><span>红帽杯 · <a href="/ctf/2021/05/14/LLL/">红帽密码 ↗</a></span></li><li><time>2021-05-12</time><span>蓝帽杯 · <a href="/ctf/2021/05/12/vegenere/">vegenere 再探究 ↗</a></span></li></ul>
+<h2 id="战队">战队</h2>
+<div class="ctf-teams"><article class="ctf-team-card"><h3 id="hashteam-山东大学">HASHTEAM · 山东大学</h3><p>2020 级队员，密码方向主力；后来任总负责人，主导制度条例设计并推动落实。2024 年 CTFtime 评级中国第 10、全球第 167。完整战绩包含其他队员：</p><p class="ctf-links"><a href="https://ctftime.org/team/267394" target="_blank" rel="noopener noreferrer">CTFtime 队伍页 ↗</a> · <a href="https://hashteam.club" target="_blank" rel="noopener noreferrer">战队官网 ↗</a></p></article><article class="ctf-team-card"><h3 id="nepnep-联合战队">Nepnep 联合战队</h3><p>密码组负责人：组织密码组的比赛复现与日常分享，建设知识库。完整战绩包含其他队员：</p><p class="ctf-links"><a href="https://ctftime.org/team/106104" target="_blank" rel="noopener noreferrer">CTFtime 队伍页 ↗</a> · <a href="https://nepnep.team" target="_blank" rel="noopener noreferrer">战队官网 ↗</a></p></article></div>
+</article>
+
+
+
+
+
+
+
+
+
+
+      
+<footer class="page-footer fs12"><hr><div><p>本博客所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可协议，转载请注明出处。</p>
+<p>本站由 <a href="/">Zuni · 王超然</a> 创建，使用 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.1.0">Stellar</a> 作为主题。</p>
+</div></footer>
+
+      <div class='float-panel mobile-only blur' style='display:none'>
+  <button type='button' class='sidebar-toggle mobile' onclick='sidebar.toggle()'>
+    <svg class="icon" style="width: 1em; height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="15301"><path d="M566.407 808.3c26.9-0.1 49.3-20.8 51.6-47.6-1.9-27.7-23.9-49.7-51.6-51.6h-412.6c-28.2-1.4-52.6 19.5-55.5 47.6 2.3 26.8 24.6 47.5 51.6 47.6h416.5v4z m309.3-249.9c26.9-0.1 49.3-20.8 51.6-47.6-2.2-26.8-24.6-47.5-51.6-47.6h-721.9c-27.7-2.8-52.5 17.4-55.3 45.1-0.1 0.8-0.1 1.7-0.2 2.5 0.9 27.2 23.6 48.5 50.7 47.6H875.707z m-103.1-245.9c26.9-0.1 49.3-20.8 51.6-47.6-0.4-28.3-23.2-51.1-51.5-51.6h-618.9c-29.5-1.1-54.3 21.9-55.5 51.4v0.2c1.4 27.8 25.2 49.2 53 47.8 0.8 0 1.7-0.1 2.5-0.2h618.8z" p-id="15302"></path><path d="M566.407 808.3c26.9-0.1 49.3-20.8 51.6-47.6-1.9-27.7-23.9-49.7-51.6-51.6h-412.6c-28.2-1.4-52.6 19.5-55.5 47.6 1.9 27.7 23.9 49.7 51.6 51.6h416.5z m309.3-249.9c26.9-0.1 49.3-20.8 51.6-47.6-2.2-26.8-24.6-47.5-51.6-47.6h-721.9c-27.7-2.8-52.5 17.4-55.3 45.1-0.1 0.8-0.1 1.7-0.2 2.5 0.9 27.2 23.6 48.5 50.7 47.6H875.707z m-103.1-245.9c26.9-0.1 49.3-20.8 51.6-47.6-0.4-28.3-23.2-51.1-51.5-51.6h-618.9c-29.5-1.1-54.3 21.9-55.5 51.4v0.2c1.4 27.8 25.2 49.2 53 47.8 0.8 0 1.7-0.1 2.5-0.2h618.8z" p-id="15303"></path></svg>
+  </button>
+</div>
+
+    </div>
+  </div>
+  <div class='scripts'>
+    <script type="text/javascript">
+  stellar = {
+    // 懒加载 css https://github.com/filamentgroup/loadCSS
+    loadCSS: (href, before, media, attributes) => {
+      var doc = window.document;
+      var ss = doc.createElement("link");
+      var ref;
+      if (before) {
+        ref = before;
+      } else {
+        var refs = (doc.body || doc.getElementsByTagName("head")[0]).childNodes;
+        ref = refs[refs.length - 1];
+      }
+      var sheets = doc.styleSheets;
+      if (attributes) {
+        for (var attributeName in attributes) {
+          if (attributes.hasOwnProperty(attributeName)) {
+            ss.setAttribute(attributeName, attributes[attributeName]);
+          }
+        }
+      }
+      ss.rel = "stylesheet";
+      ss.href = href;
+      ss.media = "only x";
+      function ready(cb) {
+        if (doc.body) {
+          return cb();
+        }
+        setTimeout(function () {
+          ready(cb);
+        });
+      }
+      ready(function () {
+        ref.parentNode.insertBefore(ss, before ? ref : ref.nextSibling);
+      });
+      var onloadcssdefined = function (cb) {
+        var resolvedHref = ss.href;
+        var i = sheets.length;
+        while (i--) {
+          if (sheets[i].href === resolvedHref) {
+            return cb();
+          }
+        }
+        setTimeout(function () {
+          onloadcssdefined(cb);
+        });
+      };
+      function loadCB() {
+        if (ss.addEventListener) {
+          ss.removeEventListener("load", loadCB);
+        }
+        ss.media = media || "all";
+      }
+      if (ss.addEventListener) {
+        ss.addEventListener("load", loadCB);
+      }
+      ss.onloadcssdefined = onloadcssdefined;
+      onloadcssdefined(loadCB);
+      return ss;
+    },
+
+    // 从 butterfly 和 volantis 获得灵感
+    loadScript: (src, opt) => new Promise((resolve, reject) => {
+      var script = document.createElement('script')
+      script.src = src
+      if (opt) {
+        for (let key of Object.keys(opt)) {
+          script[key] = opt[key]
+        }
+      } else {
+        // 默认异步，如果需要同步，第二个参数传入 {} 即可
+        script.async = true
+      }
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    }),
+
+    // https://github.com/jerryc127/hexo-theme-butterfly
+    jQuery: (fn) => {
+      if (typeof jQuery === 'undefined') {
+        stellar.loadScript(stellar.plugins.jQuery).then(fn)
+      } else {
+        fn()
+      }
+    }
+  };
+  stellar.github = 'https://github.com/xaoxuu/hexo-theme-stellar/tree/1.1.0';
+  stellar.config = {
+    date_suffix: {
+      just: '刚刚',
+      min: '分钟前',
+      hour: '小时前',
+      day: '天前',
+      month: '个月前',
+    },
+  };
+
+  // required plugins (only load if needs)
+  stellar.plugins = {
+    jQuery: 'https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js',
+    sitesjs: '/ctf/js/plugins/sites.js',
+    friendsjs: '/ctf/js/plugins/friends.js',
+  };
+
+  // optional plugins
+  if ('true' == 'true') {
+    stellar.plugins.lazyload = Object.assign({"enable":true,"js":"https://cdn.jsdelivr.net/npm/vanilla-lazyload@17.3.1/dist/lazyload.min.js","transition":"blur"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.swiper = Object.assign({"enable":true,"css":"https://unpkg.com/swiper/swiper-bundle.min.css","js":"https://unpkg.com/swiper/swiper-bundle.min.js"});
+  }
+  if ('' == 'true') {
+    stellar.plugins.scrollreveal = Object.assign({"enable":null,"js":"https://cdn.jsdelivr.net/npm/scrollreveal@4.0.9/dist/scrollreveal.min.js","distance":"8px","duration":500,"interval":100,"scale":1});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.preload = Object.assign({"enable":true,"service":"flying_pages","instant_page":"https://cdn.jsdelivr.net/gh/volantis-x/cdn-volantis@4.1.2/js/instant_page.js","flying_pages":"https://cdn.jsdelivr.net/gh/gijo-varghese/flying-pages@2.1.2/flying-pages.min.js"});
+  }
+</script>
+
+<!-- required -->
+
+  
+<script src="/ctf/js/main.js" async></script>
+
+
+
+<!-- optional -->
+
+
+
+<!-- inject -->
+
+
+  </div>
+</body>
+</html>

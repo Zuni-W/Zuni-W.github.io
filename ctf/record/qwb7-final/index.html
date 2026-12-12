@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang='zh-CN'>
+
+<head>
+  <meta name="generator" content="Hexo 5.4.0">
+  <meta charset="utf-8">
+  
+
+  <meta http-equiv='x-dns-prefetch-control' content='on' />
+  <link rel='dns-prefetch' href='https://cdn.jsdelivr.net'>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+  <meta name="HandheldFriendly" content="True" >
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+  <title>FF24（KoH） - CTF</title>
+
+  
+    <meta name="description" content="第七届“强网杯”线下赛的题解。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FF24（KoH）">
+<meta property="og:url" content="https://zuni-w.github.io/ctf/record/qwb7-final/">
+<meta property="og:site_name" content="CTF">
+<meta property="og:description" content="第七届“强网杯”线下赛的题解。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-11T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T00:00:00.000Z">
+<meta property="article:author" content="Zuni">
+<meta property="article:tag" content="CTF">
+<meta name="twitter:card" content="summary">
+  
+  
+
+  <!-- feed -->
+  
+
+  
+    
+<link rel="stylesheet" href="/ctf/css/main.css">
+
+  
+
+  
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/ctf.css">
+</head>
+
+<body>
+  
+
+
+  <div class='l_body' id='start'>
+    <aside class='l_left'>
+    
+
+<header class='header'>
+  <div class='logo-wrap'>
+  
+  
+    <a class='title' href='/ctf/'>
+      CTF
+    </a>
+  
+</div>
+
+  <nav class="menu dis-select"><a class="nav-item" href="/">学术主页 ↗</a><a class="nav-item active" href="/ctf/">CTF</a><a class="nav-item" href="/ctf/archives/">归档</a><a class="nav-item" href="/ctf/about/">关于</a></nav>
+</header>
+
+<div class='widgets'>
+  
+    
+      
+      
+<div class="widget-wrap" id="toc"><div class="widget-header h4 dis-select"><span class="name">本文目录</span></div><div class="widget-body fs14 post"><div class="doc-tree active"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#ff24"><span class="toc-text">FF24</span></a></li></ol></div></div></div>
+
+    
+  
+</div>
+
+
+    </aside>
+    <div class='l_main'>
+      
+
+      
+
+
+  <div class='bread-nav fs12'>
+  
+    
+    <div id='breadcrumb'>
+    <a class='cap breadcrumb' href='/ctf/'>主页</a>
+    <span class="sep"></span>
+    <a class='cap breadcrumb' href='/ctf/record/'>CTF 档案</a>
+    <span class="sep"></span>
+    题解
+  </div>
+  <div id='post-meta'>
+    发布于&nbsp;<time datetime='2026-12-11T00:00:00.000Z'>2026-12-11</time>
+  </div>
+  
+  </div>
+
+
+<article class='content md post ctf'>
+<h1 class="article-title"><span>FF24（KoH）</span></h1>
+<p class="ctf-meta">第七届“强网杯”线下赛 · <time datetime="2024-01">2024-01</time> · 整理自 Nepnep 战队飞书比赛看板 · <a href="/ctf/record/">返回 CTF 档案</a></p>
+<p class="ctf-blurb">线下赛时写在战队看板上的推导和脚本，这里原样搬入。</p>
+<div class="ctf-body">
+<h2 id="ff24">FF24</h2>
+<p class="fragment">原始</p>
+<p class="fragment">构造这个结构</p>
+<pre><code class="language-c">#define POLY UINT64_C(0x42F0E1EBA9EA3693)
+/*uint64_t crc64_be(uint64_t data)//, int len)
+{
+    char i;
+    uint64_t crc=0;
+    int len=72+32;
+    while(len--)
+    {
+        crc ^= (data &gt;&gt; 56)&lt;&lt;56;
+        data&lt;&lt;=8;
+        for(i = 8; i&gt;0; i--)
+        {
+            crc = (crc &lt;&lt; 1) ^ (((crc)&amp;0x8000000000000000) ? POLY :0);
+        }
+    }
+
+    return crc;
+}
+*/
+uint64_t crc64_get(uint64_t data, int len)
+{
+    char i;
+    uint64_t crc=0;
+    //int len=72+32;
+    while(len--)
+    {
+        crc ^= (data &gt;&gt; 56)&lt;&lt;56;
+        data&lt;&lt;=8;
+        for(i = 8; i&gt;0; i--)
+        {
+            crc = (crc &lt;&lt; 1) ^ (((crc)&amp;0x8000000000000000) ? POLY :0);
+        }
+    }
+
+    return crc;
+}
+uint64_t crc64_be_t(uint64_t data)//, int len)
+{
+//    register int64_t b=0xdeadbeefdeadbeef;//crc64_get(1,len(s)+32);
+    register uint64_t b=0xdeadbeefdeadbeef;//crc64_get(1,len(s)+32);
+    register uint64_t crc=0;
+    do
+    {
+        crc^=b&amp;(-(data&amp;1));
+//        b = (b &lt;&lt; 1) ^ (((b)&lt;0) ? POLY :0);
+        b = (b &lt;&lt; 1) ^ (((b)&amp;0x8000000000000000) ? POLY :0);
+        data&gt;&gt;=1;
+/*       crc^=b&amp;(-(data&amp;1));
+//        b = (b &lt;&lt; 1) ^ (((b)&lt;0) ? POLY :0);
+        b = (b &lt;&lt; 1) ^ (((b)&amp;0x8000000000000000) ? POLY :0);
+        data&gt;&gt;=1;
+*/
+    }while( data);
+    
+    return crc;
+}
+
+uint64_t crc64_be_t2_old(uint64_t data)//, int len)
+{
+//    register int64_t b=0xdeadbeefdeadbeef;//crc64_get(1,len(s)+32);
+    //register uint64_t b=crc64_get(1,72+32);
+    uint64_t tmp[4]={0,crc64_get(1,72+32),crc64_get(2,72+32),crc64_get(3,72+32)};
+    uint64_t poly[4]={0,POLY,POLY&lt;&lt;1,POLY^(POLY&lt;&lt;1)};
+    register uint64_t crc=0;
+    int i=31;
+    do
+    {
+        crc^=tmp[data&gt;&gt;62];
+//        b = (b &lt;&lt; 1) ^ (((b)&lt;0) ? POLY :0);
+        crc = (crc &lt;&lt; 2) ^ poly[crc&gt;&gt;62];
+        data&lt;&lt;=2;
+/*       crc^=b&amp;(-(data&amp;1));
+//        b = (b &lt;&lt; 1) ^ (((b)&lt;0) ? POLY :0);
+        b = (b &lt;&lt; 1) ^ (((b)&amp;0x8000000000000000) ? POLY :0);
+        data&gt;&gt;=1;
+*/      i--;
+    }while( i);
+
+uint64_t crc64_be_t2(uint64_t data)//, int len)
+{
+//    register int64_t b=0xdeadbeefdeadbeef;//crc64_get(1,len(s)+32);
+    //register uint64_t b=crc64_get(1,72+32);
+    uint64_t tmp[4]={0,crc64_get(1,72+32),crc64_get(2,72+32),crc64_get(3,72+32)};
+    uint64_t poly[4]={0,POLY,POLY&lt;&lt;1,POLY^(POLY&lt;&lt;1)};
+    register uint64_t crc=0;
+    int i=32;
+    do
+    {
+        crc = (crc &lt;&lt; 2) ^ poly[crc&gt;&gt;62];
+        crc^=tmp[data&gt;&gt;62];
+//        b = (b &lt;&lt; 1) ^ (((b)&lt;0) ? POLY :0);
+        data&lt;&lt;=2;
+/*       crc^=b&amp;(-(data&amp;1));
+//        b = (b &lt;&lt; 1) ^ (((b)&lt;0) ? POLY :0);
+        b = (b &lt;&lt; 1) ^ (((b)&amp;0x8000000000000000) ? POLY :0);
+        data&gt;&gt;=1;
+*/      i--;
+    }while( i);
+    return crc;
+}
+
+uint64_t crc64_be_t2_n(uint64_t data)//, int len)
+{
+//    register int64_t b=0xdeadbeefdeadbeef;//crc64_get(1,len(s)+32);
+    //register uint64_t b=crc64_get(1,72+32);
+    uint64_t tmp[4]={0,crc64_get(1,72+32),crc64_get(2,72+32),crc64_get(3,72+32)};
+    uint64_t poly[4]={0,POLY,POLY&lt;&lt;1,POLY^(POLY&lt;&lt;1)};
+    register uint64_t crc=0;
+    do
+    {
+        crc = (crc &lt;&lt; 2) ^ poly[crc&gt;&gt;62];
+        crc^=tmp[data&gt;&gt;62];
+//        b = (b &lt;&lt; 1) ^ (((b)&lt;0) ? POLY :0);
+        data&lt;&lt;=2;
+/*       crc^=b&amp;(-(data&amp;1));
+//        b = (b &lt;&lt; 1) ^ (((b)&lt;0) ? POLY :0);
+        b = (b &lt;&lt; 1) ^ (((b)&amp;0x8000000000000000) ? POLY :0);
+        data&gt;&gt;=1;
+*/      
+    }while( data);
+    
+    return crc;
+}
+uint64_t crc64_be_t2_n1(uint64_t data)//, int len)
+{
+//    register int64_t b=0xdeadbeefdeadbeef;//crc64_get(1,len(s)+32);
+    //register uint64_t b=crc64_get(1,72+32);
+    uint64_t tmp[3]={0,crc64_get(1,72+32),crc64_get(2,72+32)};
+    uint64_t poly[3]={0,POLY,POLY&lt;&lt;1};
+    register uint64_t crc=0;
+    do
+    {
+        crc = (crc &lt;&lt; 2) ^ (crc&lt;0?poly[2]:0)^(crc*2&lt;0?poly[1]:0);
+        crc^=(data&lt;0?poly[2]:0)^(data*2&lt;0?poly[1]:0);
+//        b = (b &lt;&lt; 1) ^ (((b)&lt;0) ? POLY :0);
+        data&lt;&lt;=2;
+/*       crc^=b&amp;(-(data&amp;1));
+//        b = (b &lt;&lt; 1) ^ (((b)&lt;0) ? POLY :0);
+        b = (b &lt;&lt; 1) ^ (((b)&amp;0x8000000000000000) ? POLY :0);
+        data&gt;&gt;=1;
+*/      
+    }while( data);
+    
+    return crc;
+}
+uint64_t crc64_be_t4(uint64_t data)//, int len)
+{
+//    register int64_t b=0xdeadbeefdeadbeef;//crc64_get(1,len(s)+32);
+    //register uint64_t b=crc64_get(1,72+32);
+    uint64_t tmp[4]={crc64_get(1,72+32),crc64_get(2,72+32),crc64_get(4,72+32),crc64_get(8,72+32)};
+    uint64_t poly[4]={POLY,POLY&lt;&lt;1,(POLY&lt;&lt;2)^POLY,(POLY&lt;&lt;3)^(POLY&lt;&lt;1)};
+    register uint64_t crc=0;
+    int i=16;
+    do
+    {
+        crc = (crc &lt;&lt; 4) 
+            ^ (((crc&gt;&gt;63)&amp;1)?poly[3]:0)
+            ^ (((crc&gt;&gt;62)&amp;1)?poly[2]:0)
+            ^ (((crc&gt;&gt;61)&amp;1)?poly[1]:0)
+            ^ (((crc&gt;&gt;60)&amp;1)?poly[0]:0)
+            ;
+        crc = crc
+            ^ (((data&gt;&gt;63)&amp;1)?tmp[3]:0)
+            ^ (((data&gt;&gt;62)&amp;1)?tmp[2]:0)
+            ^ (((data&gt;&gt;61)&amp;1)?tmp[1]:0)
+            ^ (((data&gt;&gt;60)&amp;1)?tmp[0]:0)
+            ;
+        //printf(&quot;0x%016llx\n&quot;,crc);
+        //printf(&quot;0x%016llx\n&quot;,crc&gt;&gt;63);
+
+//        b = (b &lt;&lt; 1) ^ (((b)&lt;0) ? POLY :0);
+        data&lt;&lt;=4;
+/*       crc^=b&amp;(-(data&amp;1));
+//        b = (b &lt;&lt; 1) ^ (((b)&lt;0) ? POLY :0);
+        b = (b &lt;&lt; 1) ^ (((b)&amp;0x8000000000000000) ? POLY :0);
+        data&gt;&gt;=1;
+*/      i--;
+    }while( i);
+    
+    return crc;
+}
+
+uint64_t crc64_be_t4_n(uint64_t data)//, int len)
+{
+//    register int64_t b=0xdeadbeefdeadbeef;//crc64_get(1,len(s)+32);
+    //register uint64_t b=crc64_get(1,72+32);
+    uint64_t tmp[4]={crc64_get(1,72+32),crc64_get(2,72+32),crc64_get(4,72+32),crc64_get(8,72+32)};
+    uint64_t poly[4]={POLY,POLY&lt;&lt;1,(POLY&lt;&lt;2)^POLY,(POLY&lt;&lt;3)^(POLY&lt;&lt;1)};
+    register uint64_t crc=0;
+    do
+    {
+        crc = (crc &lt;&lt; 4) 
+            ^ (((crc&gt;&gt;63)&amp;1)?poly[3]:0)
+            ^ (((crc&gt;&gt;62)&amp;1)?poly[2]:0)
+            ^ (((crc&gt;&gt;61)&amp;1)?poly[1]:0)
+            ^ (((crc&gt;&gt;60)&amp;1)?poly[0]:0)
+            ;
+        crc = crc
+            ^ (((data&gt;&gt;63)&amp;1)?tmp[3]:0)
+            ^ (((data&gt;&gt;62)&amp;1)?tmp[2]:0)
+            ^ (((data&gt;&gt;61)&amp;1)?tmp[1]:0)
+            ^ (((data&gt;&gt;60)&amp;1)?tmp[0]:0)
+            ;
+        //printf(&quot;0x%016llx\n&quot;,crc);
+        //printf(&quot;0x%016llx\n&quot;,crc&gt;&gt;63);
+
+//        b = (b &lt;&lt; 1) ^ (((b)&lt;0) ? POLY :0);
+        data&lt;&lt;=4;
+/*       crc^=b&amp;(-(data&amp;1));
+//        b = (b &lt;&lt; 1) ^ (((b)&lt;0) ? POLY :0);
+        b = (b &lt;&lt; 1) ^ (((b)&amp;0x8000000000000000) ? POLY :0);
+        data&gt;&gt;=1;
+*/     
+    }while( data);
+    
+    return crc;
+}</code></pre>
+<p class="fragment">对于编译出来的字节码先对齐到8byte，</p>
+<p>应该对了，端序还是反的</p>
+<pre><code class="language-python">import struct
+
+ff=b&quot;\xff&quot;*8
+fe=b&quot;\xff&quot;*7+b&quot;\xfe&quot;
+oo=b&quot;\x00&quot;*8
+ip=b&quot;\x36&quot;*8
+op=b&quot;\x5c&quot;*8
+
+&#x27;&#x27;&#x27;
+
+crc(x)=ff^x||ff
+crc(x||y)=x^ff||y||ff
+
+hmac(key,code||junk||key)
+=
+mystruct=(ipk^ff||m||j||op^ff||ff||ff)
+
+mystruct1=(ip^ff||m||j||op^ff||ff||ff)=crc(ip||m||j||op^ff||ff)
+mystruct2=(key||000||00||00||00||00)=crc(key^ff||000||00||00||00)^ff
+
+k=(1||00||00||00)=(1||00||00||ff)^ff=(ff^(crc(fe||00||00)))
+
+pt=(1||000||00||00||00||00)=(1||000||00||00||00||ff)^ff=(ff^(crc(fe||000||00||00||00)))
+
+
+my1=0-&gt;
+(ip^ff||m ||00||op^ff||ff||ff)
+=f=crc(ip||m||00||op^ff||ff)
+(     ||00||j ||00   ||00||00)
+(     ||00||j ||00   ||00||ff)^ff
+=crc(j^ff||00||00)^ff
+j*k=f
+
+1||00 =p=0x42f0e1eba9ea3693
+&#x27;&#x27;&#x27;
+
+m=&quot;&quot;&quot;
+71 4E 08 52 45 A8 00 12 1E 00 00 14 00 00 00 00
+00 00 00 00 00 00 00 00 93 36 EA A9 EB E1 F0 42
+26 6D D4 53 D7 C3 E1 85 B5 5B 3E FA 3C 22 11 C7
+00 00 00 00 00 00 00 00 7B 90 2D DF AA 25 37 00
+F6 20 5B BE 55 4B 6E 00 8D B0 76 61 FF 6E 59 00
+B3 10 B2 30 48 8D 34 8D 00 00 00 00 48 C1 E9 3E
+48 33 34 CB 48 89 C7 48 C1 EF 3E 48 89 F1 48 33
+0C FA 48 C1 E0 02 48 85 C0 75 D9 48 89 C8 EB 60
+02 02 80 D2 05 06 80 D2 E1 03 00 AA C3 FC 7E D3
+24 FC 7E D3 21 F4 7E D3 43 78 63 F8 A4 78 64 F8
+63 00 04 CA 66 08 06 CA 21 FF FF B5 E0 03 06 AA
+0C 00 00 14 06 87 81 40 93 D7 E0 03 93 56 E7 03
+8E 07 8E 06 9C 6B 94 7A 93 95 20 00 0A 07 B5 8F
+B3 C0 F5 00 75 F3 29 A0
+&quot;&quot;&quot;
+
+l=len(m.split())
+print(l,l//8)
+m+=(-l%8)* &quot; 00 &quot; 
+l=len(m.split()) 
+print(l,l//8)
+
+import fastcrc
+from Crypto.Util.number import *
+crc=fastcrc.crc64.we
+k=crc(fe+oo+oo)^^bytes_to_long(ff)
+pt=crc(fe+oo+oo+oo+oo*(l//8))^^bytes_to_long(ff)
+
+print(&quot;k:&quot;,k)
+print(&quot;pt:&quot;,pt)
+ptcode=(int(l+32).to_bytes(4,&quot;little&quot;))
+ptcode=&quot; &quot;.join([hex(i)[2:].zfill(2) for i in ptcode])
+
+m_new=m#.replace(&quot;BA E9 03 00 00&quot;,&quot;BA &quot;+ptcode)
+print(m)
+print(m_new)
+code=bytes.fromhex(m_new)
+
+
+
+f=crc(ip+code+oo+strxor(op,ff)+ff)
+f2=f
+p=0x142f0e1eba9ea3693
+ks=[]
+for i in range(64):
+    kb=[int(i)for i in list(bin(k)[2:].zfill(64))]
+    if k&amp;0x8000000000000000!=0:
+        k=(k&lt;&lt;1)^^p;
+    else:
+        k=(k&lt;&lt;1);
+    ks.append(kb)    
+        
+M=Matrix(GF(2),ks)
+fb=vector([int(i)for i in list(bin(f)[2:].zfill(64))])
+# M.T*j=f-&gt;j*M=f
+jb=fb*(M^-1)
+j=int(&quot;&quot;.join([str(i) for i in jb][::-1]),2)
+print(j)
+j=j.to_bytes(8,&quot;big&quot;)
+print(j)       
+assert(f2==crc(strxor(j,ff)+oo+oo)^^bytes_to_long(ff))
+            
+
+
+up=code+j</code></pre>
+<p>hmac定义</p>
+<pre><code class="language-c">def hmac64(key,msg):
+    if type(key)==bytes:
+        key=int.from_bytes(key,&quot;big&quot;)
+    op=(int.from_bytes(b&quot;\x5c&quot;*8,&quot;big&quot;)^key).to_bytes(8,&quot;big&quot;)
+    ip=(int.from_bytes(b&quot;\x36&quot;*8,&quot;big&quot;)^key).to_bytes(8,&quot;big&quot;)
+    return fastcrc.crc64.we(op+fastcrc.crc64.we(ip+msg).to_bytes(8,&quot;big&quot;))</code></pre>
+</div>
+<p class="ctf-note">FF24 由 hacbit、ThTsOd 署名，本页只摘录本人写下的片段。</p>
+</article>
+
+<div class="related-wrap" id="read-next"><section class="header cap theme"><span>接下来阅读</span></section><section class="body"><div class="post-title h2"><a href="/ctf/record/">CTF 档案</a></div></section></div>
+
+
+
+
+
+
+
+
+      
+<footer class="page-footer fs12"><hr><div><p>本博客所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可协议，转载请注明出处。</p>
+<p>本站由 <a href="/">Zuni · 王超然</a> 创建，使用 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.1.0">Stellar</a> 作为主题。</p>
+</div></footer>
+
+      <div class='float-panel mobile-only blur' style='display:none'>
+  <button type='button' class='sidebar-toggle mobile' onclick='sidebar.toggle()'>
+    <svg class="icon" style="width: 1em; height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="15301"><path d="M566.407 808.3c26.9-0.1 49.3-20.8 51.6-47.6-1.9-27.7-23.9-49.7-51.6-51.6h-412.6c-28.2-1.4-52.6 19.5-55.5 47.6 2.3 26.8 24.6 47.5 51.6 47.6h416.5v4z m309.3-249.9c26.9-0.1 49.3-20.8 51.6-47.6-2.2-26.8-24.6-47.5-51.6-47.6h-721.9c-27.7-2.8-52.5 17.4-55.3 45.1-0.1 0.8-0.1 1.7-0.2 2.5 0.9 27.2 23.6 48.5 50.7 47.6H875.707z m-103.1-245.9c26.9-0.1 49.3-20.8 51.6-47.6-0.4-28.3-23.2-51.1-51.5-51.6h-618.9c-29.5-1.1-54.3 21.9-55.5 51.4v0.2c1.4 27.8 25.2 49.2 53 47.8 0.8 0 1.7-0.1 2.5-0.2h618.8z" p-id="15302"></path><path d="M566.407 808.3c26.9-0.1 49.3-20.8 51.6-47.6-1.9-27.7-23.9-49.7-51.6-51.6h-412.6c-28.2-1.4-52.6 19.5-55.5 47.6 1.9 27.7 23.9 49.7 51.6 51.6h416.5z m309.3-249.9c26.9-0.1 49.3-20.8 51.6-47.6-2.2-26.8-24.6-47.5-51.6-47.6h-721.9c-27.7-2.8-52.5 17.4-55.3 45.1-0.1 0.8-0.1 1.7-0.2 2.5 0.9 27.2 23.6 48.5 50.7 47.6H875.707z m-103.1-245.9c26.9-0.1 49.3-20.8 51.6-47.6-0.4-28.3-23.2-51.1-51.5-51.6h-618.9c-29.5-1.1-54.3 21.9-55.5 51.4v0.2c1.4 27.8 25.2 49.2 53 47.8 0.8 0 1.7-0.1 2.5-0.2h618.8z" p-id="15303"></path></svg>
+  </button>
+</div>
+
+    </div>
+  </div>
+  <div class='scripts'>
+    <script type="text/javascript">
+  stellar = {
+    // 懒加载 css https://github.com/filamentgroup/loadCSS
+    loadCSS: (href, before, media, attributes) => {
+      var doc = window.document;
+      var ss = doc.createElement("link");
+      var ref;
+      if (before) {
+        ref = before;
+      } else {
+        var refs = (doc.body || doc.getElementsByTagName("head")[0]).childNodes;
+        ref = refs[refs.length - 1];
+      }
+      var sheets = doc.styleSheets;
+      if (attributes) {
+        for (var attributeName in attributes) {
+          if (attributes.hasOwnProperty(attributeName)) {
+            ss.setAttribute(attributeName, attributes[attributeName]);
+          }
+        }
+      }
+      ss.rel = "stylesheet";
+      ss.href = href;
+      ss.media = "only x";
+      function ready(cb) {
+        if (doc.body) {
+          return cb();
+        }
+        setTimeout(function () {
+          ready(cb);
+        });
+      }
+      ready(function () {
+        ref.parentNode.insertBefore(ss, before ? ref : ref.nextSibling);
+      });
+      var onloadcssdefined = function (cb) {
+        var resolvedHref = ss.href;
+        var i = sheets.length;
+        while (i--) {
+          if (sheets[i].href === resolvedHref) {
+            return cb();
+          }
+        }
+        setTimeout(function () {
+          onloadcssdefined(cb);
+        });
+      };
+      function loadCB() {
+        if (ss.addEventListener) {
+          ss.removeEventListener("load", loadCB);
+        }
+        ss.media = media || "all";
+      }
+      if (ss.addEventListener) {
+        ss.addEventListener("load", loadCB);
+      }
+      ss.onloadcssdefined = onloadcssdefined;
+      onloadcssdefined(loadCB);
+      return ss;
+    },
+
+    // 从 butterfly 和 volantis 获得灵感
+    loadScript: (src, opt) => new Promise((resolve, reject) => {
+      var script = document.createElement('script')
+      script.src = src
+      if (opt) {
+        for (let key of Object.keys(opt)) {
+          script[key] = opt[key]
+        }
+      } else {
+        // 默认异步，如果需要同步，第二个参数传入 {} 即可
+        script.async = true
+      }
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    }),
+
+    // https://github.com/jerryc127/hexo-theme-butterfly
+    jQuery: (fn) => {
+      if (typeof jQuery === 'undefined') {
+        stellar.loadScript(stellar.plugins.jQuery).then(fn)
+      } else {
+        fn()
+      }
+    }
+  };
+  stellar.github = 'https://github.com/xaoxuu/hexo-theme-stellar/tree/1.1.0';
+  stellar.config = {
+    date_suffix: {
+      just: '刚刚',
+      min: '分钟前',
+      hour: '小时前',
+      day: '天前',
+      month: '个月前',
+    },
+  };
+
+  // required plugins (only load if needs)
+  stellar.plugins = {
+    jQuery: 'https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js',
+    sitesjs: '/ctf/js/plugins/sites.js',
+    friendsjs: '/ctf/js/plugins/friends.js',
+  };
+
+  // optional plugins
+  if ('true' == 'true') {
+    stellar.plugins.lazyload = Object.assign({"enable":true,"js":"https://cdn.jsdelivr.net/npm/vanilla-lazyload@17.3.1/dist/lazyload.min.js","transition":"blur"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.swiper = Object.assign({"enable":true,"css":"https://unpkg.com/swiper/swiper-bundle.min.css","js":"https://unpkg.com/swiper/swiper-bundle.min.js"});
+  }
+  if ('' == 'true') {
+    stellar.plugins.scrollreveal = Object.assign({"enable":null,"js":"https://cdn.jsdelivr.net/npm/scrollreveal@4.0.9/dist/scrollreveal.min.js","distance":"8px","duration":500,"interval":100,"scale":1});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.preload = Object.assign({"enable":true,"service":"flying_pages","instant_page":"https://cdn.jsdelivr.net/gh/volantis-x/cdn-volantis@4.1.2/js/instant_page.js","flying_pages":"https://cdn.jsdelivr.net/gh/gijo-varghese/flying-pages@2.1.2/flying-pages.min.js"});
+  }
+</script>
+
+<!-- required -->
+
+  
+<script src="/ctf/js/main.js" async></script>
+
+
+
+<!-- optional -->
+
+
+
+<!-- inject -->
+
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang='zh-CN'>
+
+<head>
+  <meta name="generator" content="Hexo 5.4.0">
+  <meta charset="utf-8">
+  
+
+  <meta http-equiv='x-dns-prefetch-control' content='on' />
+  <link rel='dns-prefetch' href='https://cdn.jsdelivr.net'>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+  <meta name="HandheldFriendly" content="True" >
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+  <title>KCTF 第二题 Nepnep 题解 - CTF</title>
+
+  
+    <meta name="description" content="看雪·2023 KCTF 年度赛 · 第二题「CN星际基地」的题解。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="KCTF 第二题 Nepnep 题解">
+<meta property="og:url" content="https://zuni-w.github.io/ctf/record/kctf-2023-q2/">
+<meta property="og:site_name" content="CTF">
+<meta property="og:description" content="看雪·2023 KCTF 年度赛 · 第二题「CN星际基地」的题解。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-11T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T00:00:00.000Z">
+<meta property="article:author" content="Zuni">
+<meta property="article:tag" content="CTF">
+<meta name="twitter:card" content="summary">
+  
+  
+
+  <!-- feed -->
+  
+
+  
+    
+<link rel="stylesheet" href="/ctf/css/main.css">
+
+  
+
+  
+<link rel="stylesheet" href="/assets/blog.css">
+<link rel="stylesheet" href="/assets/ctf.css">
+</head>
+
+<body>
+  
+
+
+  <div class='l_body' id='start'>
+    <aside class='l_left'>
+    
+
+<header class='header'>
+  <div class='logo-wrap'>
+  
+  
+    <a class='title' href='/ctf/'>
+      CTF
+    </a>
+  
+</div>
+
+  <nav class="menu dis-select"><a class="nav-item" href="/">学术主页 ↗</a><a class="nav-item active" href="/ctf/">CTF</a><a class="nav-item" href="/ctf/archives/">归档</a><a class="nav-item" href="/ctf/about/">关于</a></nav>
+</header>
+
+<div class='widgets'>
+  
+    
+      
+      
+<div class="widget-wrap" id="toc"><div class="widget-header h4 dis-select"><span class="name">本文目录</span></div><div class="widget-body fs14 post"><div class="doc-tree active"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#书归正题"><span class="toc-text">书归正题</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#天平称重"><span class="toc-text">天平称重</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#线性表达"><span class="toc-text">线性表达</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#复杂度优化1-分块"><span class="toc-text">复杂度优化1-分块</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#复杂度优化2-互斥"><span class="toc-text">复杂度优化2-互斥</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#复杂度优化3-预处理"><span class="toc-text">复杂度优化3-预处理</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#后记"><span class="toc-text">后记</span></a></li></ol></div></div></div>
+
+    
+  
+</div>
+
+
+    </aside>
+    <div class='l_main'>
+      
+
+      
+
+
+  <div class='bread-nav fs12'>
+  
+    
+    <div id='breadcrumb'>
+    <a class='cap breadcrumb' href='/ctf/'>主页</a>
+    <span class="sep"></span>
+    <a class='cap breadcrumb' href='/ctf/record/'>CTF 档案</a>
+    <span class="sep"></span>
+    题解
+  </div>
+  <div id='post-meta'>
+    发布于&nbsp;<time datetime='2026-12-11T00:00:00.000Z'>2026-12-11</time>
+  </div>
+  
+  </div>
+
+
+<article class='content md post ctf'>
+<h1 class="article-title"><span>KCTF 第二题 Nepnep 题解</span></h1>
+<p class="ctf-meta">看雪·2023 KCTF 年度赛 · 第二题「CN星际基地」 · <time datetime="2023-09-04">2023-09-04</time> · 首发于 <a href="https://bbs.kanxue.com/thread-278719.htm" target="_blank" rel="noopener noreferrer">看雪安全社区 ↗</a> · <a href="/ctf/record/">返回 CTF 档案</a></p>
+
+<div class="ctf-body">
+<p>姗姗来迟，且没有电脑，开始写题的时候就已经有了四个解，好在没延误太久。</p>
+
+<h2 id="书归正题">书归正题</h2>
+
+<p>本题是一个蕴含信息论模型的题目，考察点主要在于理解天平称重寻找次品的称量模型，并将其转化为一个线性表达。</p>
+
+<h3 id="天平称重">天平称重</h3>
+
+<p>天平称重问题由来已久，主要是进行t次称重，在n个产品中有1个次品，次品或轻或重。注意到天平称重一次具有三个状态，于是共有 <span class="math">3<sup>t</sup></span> 种状态，而次品情况共有2n种，于是我们有 <span class="math">2n ≤ 3<sup>t</sup></span> 即 <span class="math">n ≤ 3<sup>t</sup>/2</span> 取整数可知，最多可以秤取 <span class="math">(3<sup>t</sup> − 1)/2</span> 个物品并选出次品。</p>
+
+<p>另一方面，观察常见的相关脑筋急转弯，我们可以发现最常见的模式反而是t=3,n=12的情况，这和我们估计的上界n=13不同，但这符合题设的t=4,n=39。通过对这类题目试做可以发现，n取上界的情况并不是不能选到，但是要通过对某次选择的情况做分类讨论再执行，这跟本题中提供的矩阵逻辑看起来很不相符；而另一方面，通过将n三等分的方式进行分组上称，使得编码方案更加整洁。注意到 <span class="math">(3<sup>t</sup> − 1)/2 − 1 = (3<sup>t</sup> − 3)/2 = (3<sup>t−1</sup> − 1)/2 × 3</span> 为3的倍数，于是三等分在数学上是可行的，那么我们合理猜想，在模型扩充的过程中，进行三等分一定是必须的一步，所以我们获得第一个矩阵信息：每行012的个数一致，这在4*39的矩阵上也刚好可以成立。</p>
+
+<p>另一方面，考虑在现实中，如果一个球出现问题，那么称量时一定是其所在的组不平衡，且偏转方向相反。这个性质在线性表达时我们可以看到重要性。</p>
+
+<h3 id="线性表达">线性表达</h3>
+
+<p>接着我们考虑问题，假如一个球有问题，那么必然是其被选中时天平的平衡性被打破，而其轻与重的区别会导致天平倾向的角度完全相反。注意到从模型中抽离出后，某个球有问题即代表某一位被选中，于是某个列向量便被选出作为特征向量，根据过轻或过重得到两个相反的特征向量；而不同的问题球应当对应不同的特征向量，因而不同的列向量不应该是相同或相反；因此注意到共 <span class="math">3<sup>4</sup> − 3 = 81 − 3 = 78</span> 个向量，两两分组得到39组向量，每组中二选一，正好对应39个列向量。</p>
+
+<h3 id="复杂度优化1-分块">复杂度优化1-分块</h3>
+
+<p>注意到这里题目为列向量整体规定了一个递增排序，所以每选定39个向量，都有唯一一个排列方案，这时复杂度为 <span class="math">2<sup>39</sup></span>。</p>
+
+<p>注意到还有前文提供的其他一些约束条件：</p>
+
+<p>1.每行012的个数一致；</p>
+
+<p>2.不同的列向量不应该是相同或相反；</p>
+
+<p>由条件1和递增：第一行应为“0”*13+“1”*13+“2”*13，而对于以第一行分类后三行构成的三个3*13矩阵升序排列。</p>
+
+<p>由条件2，<span class="math">3<sup>3</sup> − 1 = 26</span> 个向量，能分成13组，正好符合3*13的矩阵。</p>
+
+<p>将三个矩阵分类讨论，对于0开头的（0）矩阵：</p>
+
+<p>由于0的相反还是0，所以两个三长向量相反，他们呢在（0）矩阵里对应的四长向量也相反，这跟条件2是不符合的，所以这部分的复杂度是 <span class="math">2<sup>13</sup> · O(sort())</span>；</p>
+
+<p>对于（1）矩阵，注意到某个向量被选择，都会在矩阵（2）里淘汰掉一个他的相反向量，每个块共有26种可能，其中((1),0,0,0)对应((2),1,1,1)，((1),2,2,2)对应((2),0,0,0)，那么每选择13个（1）矩阵的三长列向量，在（2）矩阵里能淘汰掉13个向量，剩下13个向量就唯一确定。这时复杂度为 <span class="math">2<sup>13</sup> · C(26,13) = 2<sup>36</sup></span></p>
+
+<h3 id="复杂度优化2-互斥">复杂度优化2-互斥</h3>
+
+<p>注意到((1),0,0,0)对应((2),1,1,1)，((1),2,2,2)对应((2),0,0,0)，这两组必须是二选一的，所以复杂度变为 <span class="math">2<sup>13</sup> · 2 · C(24,12) = 2<sup>36</sup></span></p>
+
+<p>复杂度好像没有变化，但这提醒了我们，对于某些情况，似乎可以做些额外的预处理来进行下一步处理。</p>
+
+<h3 id="复杂度优化3-预处理">复杂度优化3-预处理</h3>
+
+<p>好像已经没有什么条件可以用了，两个条件+排序都用过了。但是注意到整个处理过程我们分成了两步走，在这个过程中实测发现两步中0的个数是稳定的，但是1和2不平衡，如果可以提前限制1和2平衡，那么其实就是第一步和第二步的数据要结合，这里1和2平衡就是桥梁。</p>
+
+<p>我们可以预处理出 <span class="math">2 · C(24,12)</span> 的情况里三个向量维度里1的个数，然后在 <span class="math">2<sup>13</sup></span> 里每个维度确定还差多少个1，进行查表，这时保证每个结果都是合法的，且没有遗漏，达到了最优解。</p>
+
+<p>分析复杂度，表中最多有 <span class="math">18536 = 2<sup>15</sup></span> 个可能的情况，将排序看作常数时间，于是最坏复杂度达到 <span class="math">2<sup>13+1+15</sup> = 2<sup>29</sup></span>，表的平均大小约为1092，平均复杂度向上估计达到 <span class="math">2<sup>13+1+11</sup> = 2<sup>25</sup></span>，还在可承受范围内。</p>
+
+<h2 id="后记">后记</h2>
+
+<p>本题初衷是好的，使用的难题复杂度应该也是测算过的，但是对模型的表述过于模糊，没有数学情景与具体应用输入输出，首先获得的关键信息还来自于不在题面的场外，这样的模型并不适合re这种题目逻辑。</p>
+
+<p>如果真是以信息论出题，大可以考虑纠错码相关的逻辑，或者对于这种数学模型有明显的实际应用过程，而不是纠结于这个模型的多种形态进行爆破，如果难题最终依旧只能规约到一个强复杂度的爆破+哈希去重（而不是缩小范围），这个结果本身没有任何的特异性的话，我们很难去认为你这个题目是足够有趣的。</p>
+
+<p>tips：如果是我以这个模型出题的话，我可能会放低难度考虑将输出与球的情况一一对应，然后给出足够多的输入输出来让你猜测中间操作的数学意义，进而去做推理找到符合输入输出限制的唯一解，这可有趣多了。</p>
+</div>
+<p class="ctf-note">本题的求解脚本 k2.py 见看雪原帖的附件，需登录后下载。</p>
+</article>
+
+<div class="related-wrap" id="read-next"><section class="header cap theme"><span>接下来阅读</span></section><section class="body"><div class="post-title h2"><a href="/ctf/record/">CTF 档案</a></div></section></div>
+
+
+
+
+
+
+
+
+      
+<footer class="page-footer fs12"><hr><div><p>本博客所有文章除特别声明外，均采用 <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可协议，转载请注明出处。</p>
+<p>本站由 <a href="/">Zuni · 王超然</a> 创建，使用 <a target="_blank" rel="noopener" href="https://github.com/xaoxuu/hexo-theme-stellar/tree/1.1.0">Stellar</a> 作为主题。</p>
+</div></footer>
+
+      <div class='float-panel mobile-only blur' style='display:none'>
+  <button type='button' class='sidebar-toggle mobile' onclick='sidebar.toggle()'>
+    <svg class="icon" style="width: 1em; height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="15301"><path d="M566.407 808.3c26.9-0.1 49.3-20.8 51.6-47.6-1.9-27.7-23.9-49.7-51.6-51.6h-412.6c-28.2-1.4-52.6 19.5-55.5 47.6 2.3 26.8 24.6 47.5 51.6 47.6h416.5v4z m309.3-249.9c26.9-0.1 49.3-20.8 51.6-47.6-2.2-26.8-24.6-47.5-51.6-47.6h-721.9c-27.7-2.8-52.5 17.4-55.3 45.1-0.1 0.8-0.1 1.7-0.2 2.5 0.9 27.2 23.6 48.5 50.7 47.6H875.707z m-103.1-245.9c26.9-0.1 49.3-20.8 51.6-47.6-0.4-28.3-23.2-51.1-51.5-51.6h-618.9c-29.5-1.1-54.3 21.9-55.5 51.4v0.2c1.4 27.8 25.2 49.2 53 47.8 0.8 0 1.7-0.1 2.5-0.2h618.8z" p-id="15302"></path><path d="M566.407 808.3c26.9-0.1 49.3-20.8 51.6-47.6-1.9-27.7-23.9-49.7-51.6-51.6h-412.6c-28.2-1.4-52.6 19.5-55.5 47.6 1.9 27.7 23.9 49.7 51.6 51.6h416.5z m309.3-249.9c26.9-0.1 49.3-20.8 51.6-47.6-2.2-26.8-24.6-47.5-51.6-47.6h-721.9c-27.7-2.8-52.5 17.4-55.3 45.1-0.1 0.8-0.1 1.7-0.2 2.5 0.9 27.2 23.6 48.5 50.7 47.6H875.707z m-103.1-245.9c26.9-0.1 49.3-20.8 51.6-47.6-0.4-28.3-23.2-51.1-51.5-51.6h-618.9c-29.5-1.1-54.3 21.9-55.5 51.4v0.2c1.4 27.8 25.2 49.2 53 47.8 0.8 0 1.7-0.1 2.5-0.2h618.8z" p-id="15303"></path></svg>
+  </button>
+</div>
+
+    </div>
+  </div>
+  <div class='scripts'>
+    <script type="text/javascript">
+  stellar = {
+    // 懒加载 css https://github.com/filamentgroup/loadCSS
+    loadCSS: (href, before, media, attributes) => {
+      var doc = window.document;
+      var ss = doc.createElement("link");
+      var ref;
+      if (before) {
+        ref = before;
+      } else {
+        var refs = (doc.body || doc.getElementsByTagName("head")[0]).childNodes;
+        ref = refs[refs.length - 1];
+      }
+      var sheets = doc.styleSheets;
+      if (attributes) {
+        for (var attributeName in attributes) {
+          if (attributes.hasOwnProperty(attributeName)) {
+            ss.setAttribute(attributeName, attributes[attributeName]);
+          }
+        }
+      }
+      ss.rel = "stylesheet";
+      ss.href = href;
+      ss.media = "only x";
+      function ready(cb) {
+        if (doc.body) {
+          return cb();
+        }
+        setTimeout(function () {
+          ready(cb);
+        });
+      }
+      ready(function () {
+        ref.parentNode.insertBefore(ss, before ? ref : ref.nextSibling);
+      });
+      var onloadcssdefined = function (cb) {
+        var resolvedHref = ss.href;
+        var i = sheets.length;
+        while (i--) {
+          if (sheets[i].href === resolvedHref) {
+            return cb();
+          }
+        }
+        setTimeout(function () {
+          onloadcssdefined(cb);
+        });
+      };
+      function loadCB() {
+        if (ss.addEventListener) {
+          ss.removeEventListener("load", loadCB);
+        }
+        ss.media = media || "all";
+      }
+      if (ss.addEventListener) {
+        ss.addEventListener("load", loadCB);
+      }
+      ss.onloadcssdefined = onloadcssdefined;
+      onloadcssdefined(loadCB);
+      return ss;
+    },
+
+    // 从 butterfly 和 volantis 获得灵感
+    loadScript: (src, opt) => new Promise((resolve, reject) => {
+      var script = document.createElement('script')
+      script.src = src
+      if (opt) {
+        for (let key of Object.keys(opt)) {
+          script[key] = opt[key]
+        }
+      } else {
+        // 默认异步，如果需要同步，第二个参数传入 {} 即可
+        script.async = true
+      }
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    }),
+
+    // https://github.com/jerryc127/hexo-theme-butterfly
+    jQuery: (fn) => {
+      if (typeof jQuery === 'undefined') {
+        stellar.loadScript(stellar.plugins.jQuery).then(fn)
+      } else {
+        fn()
+      }
+    }
+  };
+  stellar.github = 'https://github.com/xaoxuu/hexo-theme-stellar/tree/1.1.0';
+  stellar.config = {
+    date_suffix: {
+      just: '刚刚',
+      min: '分钟前',
+      hour: '小时前',
+      day: '天前',
+      month: '个月前',
+    },
+  };
+
+  // required plugins (only load if needs)
+  stellar.plugins = {
+    jQuery: 'https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js',
+    sitesjs: '/ctf/js/plugins/sites.js',
+    friendsjs: '/ctf/js/plugins/friends.js',
+  };
+
+  // optional plugins
+  if ('true' == 'true') {
+    stellar.plugins.lazyload = Object.assign({"enable":true,"js":"https://cdn.jsdelivr.net/npm/vanilla-lazyload@17.3.1/dist/lazyload.min.js","transition":"blur"});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.swiper = Object.assign({"enable":true,"css":"https://unpkg.com/swiper/swiper-bundle.min.css","js":"https://unpkg.com/swiper/swiper-bundle.min.js"});
+  }
+  if ('' == 'true') {
+    stellar.plugins.scrollreveal = Object.assign({"enable":null,"js":"https://cdn.jsdelivr.net/npm/scrollreveal@4.0.9/dist/scrollreveal.min.js","distance":"8px","duration":500,"interval":100,"scale":1});
+  }
+  if ('true' == 'true') {
+    stellar.plugins.preload = Object.assign({"enable":true,"service":"flying_pages","instant_page":"https://cdn.jsdelivr.net/gh/volantis-x/cdn-volantis@4.1.2/js/instant_page.js","flying_pages":"https://cdn.jsdelivr.net/gh/gijo-varghese/flying-pages@2.1.2/flying-pages.min.js"});
+  }
+</script>
+
+<!-- required -->
+
+  
+<script src="/ctf/js/main.js" async></script>
+
+
+
+<!-- optional -->
+
+
+
+<!-- inject -->
+
+
+  </div>
+</body>
+</html>

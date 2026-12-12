@@ -1,0 +1,110 @@
+<h2>welcomesigner1</h2>
+<p>ws2是从后往前推，ws1是从前往后推，注意到S取1024时，一定有S1024=(M^d mod n_)=(((M^a)^2)^du*M^dd mod n_)，d=2*du*a+dd，而总存在一个Sj，满足Sj==((A)^du*M^dd mod n_)</p>
+<p>其中A=(M^a)^2 mod n，这样通过相比就可以得到A mod n与 A mod n_的相关信息</p>
+<p>注意到实验</p>
+<figure><img src="/assets/ctf/wmctf-2023/wmctf-2023-01.png" alt="WMCTF 2023 截图 1" loading="lazy" width="725" height="580"><figcaption>截图 1</figcaption></figure>
+<figure><img src="/assets/ctf/wmctf-2023/wmctf-2023-02.png" alt="WMCTF 2023 截图 2" loading="lazy" width="723" height="259"><figcaption>截图 2</figcaption></figure>
+<p>直接往后爆破</p>
+<pre><code class="language-python">from pwn import *
+
+from tqdm import *
+p=remote(&quot;1.13.101.243&quot;,&quot;25846&quot;)
+
+end=b&quot;|        [Q]uit\n&quot;
+
+p.recvuntil(end)
+
+p.sendline(b&quot;G&quot;)
+s=p.recvline()
+
+exec(s[2:])
+print(s)
+s=p.recvline()
+
+print(s)
+
+from Crypto.Util.number import *
+msg = bytes_to_long(b&quot;Welcome_come_to_WMCTF&quot;)
+
+
+p_new=[]
+flag=0
+for i in tqdm(range(1024)):
+    for ch in range(256):
+        n_=n^^(ch&lt;&lt;(i))
+        if n_&gt;n and is_prime(n_) and not GF(n_)(msg).is_square() :
+            p_new.append(n_)
+            flag=1
+            print(ch,i)
+            break
+    if flag:
+        break
+
+p.recvuntil(end)
+p.sendline(b&quot;F&quot;)
+p.recvuntil(b&quot;:&quot;)
+p.sendline((str(ch)+&quot;,&quot;+str(i)).encode())
+print(&quot;send&quot;)
+p.recvuntil(&#x27;&quot;&#x27;)
+s=p.recvline()
+n_=int(s[:-2])
+print(n_)
+print(p_new[0])
+assert(n_==p_new[0])
+F=GF(n_)
+S=[]
+
+for i in (range(1)):
+    p.recvuntil(end)
+    p.sendline(b&quot;S&quot;)
+    p.recvuntil(b&quot;interfere:&quot;)
+    p.sendline(str(1025).encode())
+    p.recvuntil(b&quot; is &quot;)
+    s=p.recvline()
+    S.append(int(s))
+
+d=[]
+s1024=S[0]
+
+for i in tqdm(range(1024)):
+    p.recvuntil(end)
+    p.sendline(b&quot;S&quot;)
+    p.recvuntil(b&quot;interfere:&quot;)
+    p.sendline(str(1024-i).encode())
+    p.recvuntil(b&quot; is &quot;)
+    s=p.recvline()
+    S.append(int(s))
+    if S[-1]!=S[-2]:
+        break
+
+fi=1024-i
+sj=S[-1]
+
+for i in tqdm(range(0,2^(i))):
+    j=fi
+    t=pow(F(F(pow(msg,i,n))/F(pow(msg,i,n_))),2**j,n_)
+    if F(t)==F(F(sj)/F(s1024)):
+        print(i,j,fi)
+        k=i
+        print(t)
+
+print(sj,s1024)
+
+for j in tqdm(range(fi-1,-1,-1)):
+    p.recvuntil(end)
+    p.sendline(b&quot;S&quot;)
+    p.recvuntil(b&quot;interfere:&quot;)
+    p.sendline(str(j).encode())
+    p.recvuntil(b&quot; is &quot;)
+    s=p.recvline()
+    S.append(int(s))
+    sj=S[-1]
+    for i in range(2*k,2*k+2):
+        t=pow(F(F(pow(msg,i,n))/F(pow(msg,i,n_))),2**j,n_)
+        if F(t)==F(F(sj)/F(s1024)):
+            k=i
+
+print(k)    </code></pre>
+<figure><img src="/assets/ctf/wmctf-2023/wmctf-2023-03.png" alt="WMCTF 2023 截图 3" loading="lazy" width="726" height="381"><figcaption>截图 3</figcaption></figure>
+<h2>welcomesigner2</h2>
+<p class="muted">这一题在看板上只有署名，没有留下文字记录。</p>

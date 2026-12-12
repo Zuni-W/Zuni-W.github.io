@@ -1,0 +1,17 @@
+<p>只做了感兴趣的侧信道，顺手切了密码。SM4大概知道怎么搞但是最近不想写代码【……】前三个题浅写一下WP</p>
+<h2>easyRSA</h2>
+<p>LCG</p>
+<figure><img src="/assets/ctf/hws-2022/hws-2022-01.png" alt="HWS 2022 截图 1" loading="lazy" width="1139" height="519"><figcaption>截图 1</figcaption></figure>
+<h2>侧信道1</h2>
+<p>注意到数值为2时才为停顿，所以共有16个位置；有两种峰，所以对应2种值，共16bit；由于高峰后总会接个平峰，所以猜测是快速幂类的算法，不会有补全，所以高低位已确定，直接转换01串，得到密钥；猜了半天才发现，o原来是交密钥，遂出。</p>
+<p>【肉眼看的，没有wp】</p>
+<p>flag：hex(0b1010110100101100)=ad2c</p>
+<h2>侧信道2</h2>
+<p>一眼AES128，第一轮是原始密钥，所以直接跑，复现截图见下：</p>
+<figure><img src="/assets/ctf/hws-2022/hws-2022-02.png" alt="HWS 2022 截图 2" loading="lazy" width="788" height="603"><figcaption>截图 2</figcaption></figure>
+<figure><img src="/assets/ctf/hws-2022/hws-2022-03.png" alt="HWS 2022 截图 3" loading="lazy" width="807" height="389"><figcaption>截图 3</figcaption></figure>
+<figure><img src="/assets/ctf/hws-2022/hws-2022-04.png" alt="HWS 2022 截图 4" loading="lazy" width="820" height="509"><figcaption>截图 4</figcaption></figure>
+<figure><img src="/assets/ctf/hws-2022/hws-2022-05.png" alt="HWS 2022 截图 5" loading="lazy" width="807" height="578"><figcaption>截图 5</figcaption></figure>
+<figure><img src="/assets/ctf/hws-2022/hws-2022-06.png" alt="HWS 2022 截图 6" loading="lazy" width="820" height="142"><figcaption>截图 6</figcaption></figure>
+<h2>侧信道3</h2>
+<p>基础逻辑应该一致，但SM4加密全是轮密钥，需要一轮一轮爆破四个轮密钥并得到下组密文才能推进，爆完还要考虑轮密钥逆向，前几天写作业ptsd了，这周一点逻辑不想盘，一点代码不想写，所以咕咕，有精力再做。</p>

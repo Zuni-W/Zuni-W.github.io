@@ -1,0 +1,6 @@
+<h2>magic_lfsr</h2>
+<p>画出卡诺图，注意到在out=1时有X1^X0^X3，取M_k为X_k对应的生成矩阵，则有(M_0+M_1+M_3)R=1,</p>
+<p>但1只有127个，且这127个也不满秩，所以去掉一个线性相关的，并随机选取两个输出为0的假定正确，进行密钥恢复</p>
+<p>代码如下</p>
+<figure><img src="/assets/ctf/bytectf-2024/bytectf-2024-01.png" alt="ByteCTF 2024 截图 1" loading="lazy" width="580" height="394"><figcaption>截图 1</figcaption></figure>
+<figure><img src="/assets/ctf/bytectf-2024/bytectf-2024-02.png" alt="ByteCTF 2024 截图 2" loading="lazy" width="645" height="521"><figcaption>截图 2</figcaption></figure>
