@@ -14,6 +14,11 @@ DATA = json.loads((ROOT / 'content.json').read_text(encoding='utf-8'))
 CTF = json.loads((ROOT / 'ctf.json').read_text(encoding='utf-8'))
 
 
+def ranked(item, lang, cls):
+    """The label naming how a venue is rated, where the data gives one."""
+    return f'<span class="{cls}">{esc(item["rank"][lang])}</span>' if lang in item.get('rank', {}) else ''
+
+
 def build(lang):
     zh = lang == 'zh'
     def t(cn, en):
@@ -26,14 +31,16 @@ def build(lang):
         if item.get('url'):
             text = f'<a href="{esc(item["url"])}" target="_blank" rel="noopener noreferrer">{text}<span class="external" aria-hidden="true"> ↗</span></a>'
         news.append(f'<li><time datetime="{esc(item["date"])}">{esc(item["date"])}</time><p>{text}</p></li>')
-    services = ''.join(f'<li><span class="service-venue">{esc(item["venue"])}</span><span class="service-role">{esc(item[lang])}</span></li>' for item in DATA['service'])
+    services = ''.join(
+        f'<li><span class="service-venue">{esc(item["venue"])}</span><span class="service-role">{esc(item[lang])}</span>{ranked(item, lang, "service-note")}</li>'
+        for item in DATA['service'])
     papers = []
     for i, p in enumerate(DATA['publications']):
         authors = esc(p.get('authors', '')).replace('C. Wang', '<strong>C. Wang</strong>')
         note = f'<p class="paper-note">{esc(p[lang])}</p>' if lang in p else ''
         first = '<span class="first-author">' + t('第一作者', 'First author') + '</span>' if p.get('first') else ''
         papers.append(f'''<article class="paper"><span class="paper-index">{i+1:02d}</span><div>
-          <div class="paper-meta"><span>{esc(p['venue'])}</span>{first}</div>
+          <div class="paper-meta"><span>{esc(p['venue'])}</span>{ranked(p, lang, 'venue-rank')}{first}</div>
           <h3><a href="{esc(p['url'])}" target="_blank" rel="noopener noreferrer">{esc(p['title'])}<span class="external" aria-hidden="true"> ↗</span></a></h3>
           {f'<p class="authors">{authors}</p>' if authors else ''}{note}
           <a class="paper-link" href="{esc(p['url'])}" target="_blank" rel="noopener noreferrer">{t('论文', 'Paper')} ↗</a>
@@ -97,7 +104,7 @@ def build(lang):
 </section>
 <section id="publications">
   {heading('03',t('学术论文','Publications'),'PUBLICATIONS' if zh else '')}
-  <p class="section-intro">{t('研究工作发表于 TCHES、USENIX Security、SAC 等会议与期刊。','My work appears in TCHES, USENIX Security, SAC and other venues.')}</p>
+  <p class="section-intro">{t('研究工作发表于硬件安全顶会 TCHES（清华 A 类会议）、安全四大顶会之一 USENIX Security（CCF A 类）等会议与期刊。','My work appears at TCHES, the top conference on hardware security (TH-CPL A-class), at USENIX Security, one of the four top security conferences (CCF-A class), and elsewhere.')}</p>
   <div class="publication-list">{''.join(papers)}</div>
 </section>
 <section id="service">

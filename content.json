@@ -24,6 +24,7 @@
   "service": [
     {
       "venue": "ISCAS 2027",
+      "rank": {"zh": "IEEE 电路与系统学会旗舰会议 · 清华 B 类 · CCF B 类", "en": "Flagship conference of the IEEE Circuits and Systems Society · TH-CPL B-class · CCF B-class"},
       "zh": "会议审稿人",
       "en": "Conference reviewer"
     }
@@ -34,6 +35,7 @@
       "authors": "C. Wang, M. Wang, L. Wu, G. Liu, Y. Fan",
       "venue": "TCHES 2026(4)",
       "pages": "237–264",
+      "rank": {"zh": "硬件安全顶会（CHES）· 清华 A 类", "en": "Top conference on hardware security (CHES) · TH-CPL A-class"},
       "url": "https://doi.org/10.46586/tches.v2026.i4.237-264",
       "first": true,
       "zh": "设计任意阶安全下具有线性面积开销的可组合硬件掩码构件。",
@@ -43,6 +45,7 @@
       "title": "Pushing the Area Limit of Composable Gadgets: Low-Area Hardware Masked Circuits with Fewer Sources of Randomness",
       "authors": "C. Wang, M. Wang, G. Liu, L. Wu, Y. Fan",
       "venue": "TCHES 2025(4)",
+      "rank": {"zh": "硬件安全顶会（CHES）· 清华 A 类", "en": "Top conference on hardware security (CHES) · TH-CPL A-class"},
       "pages": "92–117",
       "url": "https://doi.org/10.46586/tches.v2025.i4.92-117",
       "first": true,
@@ -53,6 +56,7 @@
       "title": "Improving Skipping Fault Correction Attacks on Randomized Dilithium via MILP",
       "authors": "H. Ouyang, C. Wang, G. Liu, L. Wu, M. Wang, Y. Fan",
       "venue": "SAC 2026",
+      "rank": {"zh": "清华 B 类会议", "en": "TH-CPL B-class"},
       "url": "https://sacworkshop.org/SAC26/preproceedings/SAC2026_2-final12.pdf",
       "zh": "提出选题并指导学生，使用 MILP 减少随机化 Dilithium 密钥恢复所需的故障数量。",
       "en": "Problem initiator and student supervisor; MILP-based key recovery with fewer faults."
@@ -61,6 +65,7 @@
       "title": "Amortizing Randomness Cost: Efficient Masked Implementation of SDitH Signatures with Common Shares",
       "authors": "G. Liu, W. Wang, L. Wu, C. Wang, Y. Fan, J. Wang, M. Wang",
       "venue": "USENIX Security 2026",
+      "rank": {"zh": "安全四大顶会之一 · CCF A 类 · 清华 A 类", "en": "One of the four top security conferences · CCF-A class · TH-CPL A-class"},
       "pages": "517–531",
       "url": "https://www.usenix.org/conference/usenixsecurity26/presentation/liu-guowei",
       "zh": "提出数乘构件，利用共享分量上的线性操作摊薄掩码 SDitH 签名的随机数开销。",
@@ -70,6 +75,7 @@
       "title": "Low-Latency Low-Randomness First-Order OPINI Gadgets and Their Formal Verification",
       "venue": "TCHES 2026(4)",
       "pages": "522–548",
+      "rank": {"zh": "硬件安全顶会（CHES）· 清华 A 类", "en": "Top conference on hardware security (CHES) · TH-CPL A-class"},
       "url": "https://doi.org/10.46586/tches.v2026.i4.522-548",
       "zh": "提供高速采集平台，提供反例。",
       "en": "Provided the high-speed acquisition platform and the counterexamples."
@@ -77,6 +83,7 @@
     {
       "title": "A Mirrored-Circuits Approach for Low-Latency and Low-Randomness Composable PINI Gadgets",
       "venue": "TCHES 2026(1)",
+      "rank": {"zh": "硬件安全顶会（CHES）· 清华 A 类", "en": "Top conference on hardware security (CHES) · TH-CPL A-class"},
       "pages": "26–52",
       "url": "https://doi.org/10.46586/tches.v2026.i1.26-52",
       "zh": "提供高速采集平台，协助证明。",
@@ -85,6 +92,7 @@
     {
       "title": "A Fast Search Method for 3-Share Second-Order Masking Schemes for Lightweight S-Boxes",
       "venue": "IET Information Security · 2025",
+      "rank": {"zh": "CACR B 类期刊", "en": "CACR B-class"},
       "url": "https://doi.org/10.1049/ise2/9155041",
       "zh": "提供高速采集平台。",
       "en": "Provided the high-speed acquisition platform."
