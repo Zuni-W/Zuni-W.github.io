@@ -1,12 +1,13 @@
 """Build the two academic homepages and merge the CTF pages into the restored blog.
 
-Standard-library Python only; no network or deployment.
+Standard-library Python only; no network or deployment. The original blog is read from its commit in this
+repository through git, as migrate_blog.py does.
 """
 import json
 import re
 from html import escape as esc
 from pathlib import Path
-from migrate_blog import BLOG as BLOG_HOME, nav
+from migrate_blog import BLOG as BLOG_HOME, ICONS, LEGACY, git, legacy_path, nav, restore
 
 ROOT = Path(__file__).resolve().parent
 DATA = json.loads((ROOT / 'content.json').read_text(encoding='utf-8'))
@@ -56,7 +57,7 @@ def build(lang):
   <meta property="og:type" content="profile"><meta property="og:title" content="Chaoran Wang · 王超然">
   <meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{canonical}">
   <meta property="og:image" content="https://zuni-w.github.io/assets/avatar.jpg">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/academic.css">
+  {ICONS}<link rel="apple-touch-icon" href="/assets/avatar-180.png"><link rel="stylesheet" href="/assets/academic.css">
   <script src="/assets/academic.js" defer></script>
 </head>
 <body>
@@ -355,9 +356,10 @@ def post_card(href, title, excerpt, date):
             f"<div class='meta cap'>\n  <span class='cap' id='post-meta'>\n    发布于&nbsp;<time datetime='{esc(date)}'>{esc(date)}</time>\n  </span>\n</div>\n</article></a>")
 
 
-def list_pages():
-    """Pages of the post list: the blog's first page, then page/2, page/3, …"""
-    return [BLOG_DIR / 'index.html'] + sorted((BLOG_DIR / 'page').glob('*/index.html'), key=lambda p: int(p.parent.name))
+def original_list_pages():
+    """The pages of the post list as the original blog had them, by their names in the original commit."""
+    names = git('ls-tree', '-r', '-z', '--name-only', LEGACY).decode('utf-8').split('\0')
+    return [name for name in names if name == 'index.html' or re.fullmatch(r'page/\d+/index\.html', name)]
 
 
 def blog_pages():
@@ -374,7 +376,8 @@ def blog_posts():
     """Every post of the merged blog, newest first.
 
     Each is (href, sortable date, title shown on the card, label in lists, card HTML). The cards of the
-    original posts are taken from the pages as they stand and written back untouched.
+    original posts are read from the original blog's own list pages, in the original commit, and written
+    back untouched: so the list never depends on what an earlier run left on disk.
     """
     posts = [(RECORD, CTF['updated'], 'CTF 档案', 'CTF 档案', post_card(RECORD, 'CTF 档案', CTF['lead'], CTF['updated']))]
     for w in by_date(CTF['writeups']):
@@ -382,24 +385,17 @@ def blog_posts():
             date = w['date'] + '-00' * (2 - w['date'].count('-'))  # a month sorts before the days it holds
             href = f'{RECORD}{w["page"]}/'
             posts.append((href, date, w['title'], f'{w["contest"]} · {w["title"]}', post_card(href, w['title'], writeup_excerpt(w), w['date'])))
-    old, seen = [], set()
-    for path in list_pages():
-        text = path.read_text(encoding='utf-8', newline='')
+    old = []
+    for name in original_list_pages():
+        text = restore(name, git('show', f'{LEGACY}:{name}')).decode('utf-8')
         region = POST_LIST.search(text)
         if not region:
-            raise SystemExit(f'{path.relative_to(ROOT)}: post list not found')
+            raise SystemExit(f'{name}: post list not found in the original commit')
         cards = CARD.findall(region.group(2))
         if len(cards) != text.count('post-card post article'):
-            raise SystemExit(f'{path.relative_to(ROOT)}: a post card lies outside the list')
+            raise SystemExit(f'{name}: a post card lies outside the list in the original commit')
         for card in cards:
-            if f'href="{RECORD}' in card:
-                continue
             href = re.match(r'<a class="post-card post article" href="([^"]+)">', card).group(1)
-            if href in seen:
-                # The last page is a copy an earlier run made of the one before it, so it can still hold
-                # cards that now stand on an earlier page; the first card read is the post's.
-                continue
-            seen.add(href)
             when = re.search(r"<time datetime='([^']+)'", card).group(1)
             title = re.search(r'<h2 class=.post-title.>\s*([\s\S]*?)\s*</h2>', card).group(1)
             old.append((href, when[:10], title, title, card))
@@ -416,12 +412,22 @@ def paginate(text, number, total):
 
 
 def merge_post_list(posts):
-    """Fill the pages of the post list, ten posts to a page; add a page when the merged blog needs one."""
-    pages = list_pages()
+    """Fill the pages of the post list, ten posts to a page.
+
+    The original blog has five of them. When the merged blog needs a sixth, it is made as a copy of the
+    fifth; the copy is made anew on every run, so that it follows the page it was copied from and goes
+    when it is no longer needed.
+    """
+    pages = [legacy_path(name) for name in original_list_pages()]
     texts = [path.read_text(encoding='utf-8', newline='') for path in pages]
+    for path in (BLOG_DIR / 'page').glob('*/index.html'):
+        if path not in pages:
+            path.unlink()
+            if not any(path.parent.iterdir()):
+                path.parent.rmdir()
     total = -(-len(posts) // PER_PAGE)
     while len(pages) < total:
-        # A new page starts as a copy of the last one; the list and the pager below make it its own page.
+        # A new page starts as a copy of the last original one; the list and the pager below make it its own page.
         number = len(pages) + 1
         clone, found = re.subn(r'(<meta property="og:url" content=")[^"]*(")', lambda m: f'{m[1]}{SITE}{BLOG_HOME}page/{number}/index.html{m[2]}', texts[-1], count=1)
         if not found:

@@ -71,23 +71,23 @@
       "venue": "TCHES 2026(4)",
       "pages": "522–548",
       "url": "https://doi.org/10.46586/tches.v2026.i4.522-548",
-      "zh": "提供高速采集平台，提供反例、指导证明。",
-      "en": "Provided the high-speed acquisition platform, the counterexamples and guidance on the proofs."
+      "zh": "提供高速采集平台，提供反例。",
+      "en": "Provided the high-speed acquisition platform and the counterexamples."
     },
     {
       "title": "A Mirrored-Circuits Approach for Low-Latency and Low-Randomness Composable PINI Gadgets",
       "venue": "TCHES 2026(1)",
       "pages": "26–52",
       "url": "https://doi.org/10.46586/tches.v2026.i1.26-52",
-      "zh": "提供高速采集平台，提供反例、指导证明。",
-      "en": "Provided the high-speed acquisition platform, the counterexamples and guidance on the proofs."
+      "zh": "提供高速采集平台，协助证明。",
+      "en": "Provided the high-speed acquisition platform and assisted with the proofs."
     },
     {
       "title": "A Fast Search Method for 3-Share Second-Order Masking Schemes for Lightweight S-Boxes",
       "venue": "IET Information Security · 2025",
       "url": "https://doi.org/10.1049/ise2/9155041",
-      "zh": "提供高速采集平台，提供反例、指导证明。",
-      "en": "Provided the high-speed acquisition platform, the counterexamples and guidance on the proofs."
+      "zh": "提供高速采集平台。",
+      "en": "Provided the high-speed acquisition platform."
     }
   ]
 }

@@ -23,9 +23,9 @@
 - 搬回来的题解：正文放在 `ctf/writeups/<页面名>.html`，在 `ctf.json` 对应的题解条目里写上 `page` 和来源 `source`，重新生成后题解列表会自动指向站内页面。`source` 带 `url` 时显示为首发链接，只有 `label` 时显示为“整理自”。成绩行写上 `writeup`（页面名）即可链接到题解。
 - 整理自战队飞书看板的题解：只收录本人账号撰写的段落、代码和截图，原样搬入，不做润色；同题其他队员的部分不收录。截图放在 `assets/ctf/<页面名>/`，行内公式用 MathML（由 LaTeX 转换，浏览器原生显示，不依赖脚本）。
 - CTF 页面的外框来自 `ctf/blog-chrome.html`，样式在 `assets/ctf.css`，灰阶跟随博客主题，深浅两种配色下都可读。
-- CTF 页面并入博客的逻辑在 `build.py` 末尾（`blog_posts()`、`merge_post_list()`、`merge_archive()`、`merge_recent()`）。文章列表的内容夹在 `<!-- ctf:list -->` 与 `<!-- /ctf:list -->` 之间，归档页多出的年份卡片夹在 `<!-- ctf:archive -->` 之间，“最近更新”的内容夹在 `<!-- ctf:recent -->` 之间；重新生成时会原样替换，不要手工修改这几段。原文章的卡片从列表页里原样读取再放回，页数不够时 `build.py` 会照最后一页补一页。博客的地址和菜单定义在 `migrate_blog.py` 里，`build.py` 从那里取。
+- CTF 页面并入博客的逻辑在 `build.py` 末尾（`blog_posts()`、`merge_post_list()`、`merge_archive()`、`merge_recent()`）。文章列表的内容夹在 `<!-- ctf:list -->` 与 `<!-- /ctf:list -->` 之间，归档页多出的年份卡片夹在 `<!-- ctf:archive -->` 之间，“最近更新”的内容夹在 `<!-- ctf:recent -->` 之间；重新生成时会原样替换，不要手工修改这几段。原文章的卡片从原始提交（`981c293`）的列表页里原样读取再放回，所以生成时仓库里要保有这个提交；页数不够时 `build.py` 会照最后一页补一页，补出的那一页每次生成都重新复制。博客的地址、菜单和标签页图标定义在 `migrate_blog.py` 里，`build.py` 从那里取。
 - 排版：学术页编辑 `assets/academic.css`，博客的少量调整在 `assets/blog.css`。
-- 头像：`assets/avatar.jpg`，使用本人提供的青绿色几何头像。
+- 头像：`assets/avatar.jpg`，使用本人提供的青绿色几何头像。标签页图标也用它：`assets/avatar-32.png`、`avatar-64.png` 和给 iOS 书签用的 `avatar-180.png`，学术页和博客页共用；换了头像后运行 `python icons.py` 重新生成（需要 Pillow）。
 - 旧博客：直接维护保留的 HTML；`migrate_blog.py` 仅用于重新从原始快照恢复，会覆盖博客 HTML 中后续所作的改动。它把原始提交的全部 93 个页面（含 13 个中文路径的页面）连同样式、脚本和文章附件恢复到 `/ctf/` 下，并把页内指向站点根目录的链接一并改到 `/ctf/` 下；恢复后重新运行 `build.py`。原博客页面混用 CRLF、CR、LF 换行，编辑时保持原样，不要整篇统一换行，否则会和原始提交产生大量无意义的差异。
 
 所有学术内容直接生成到 HTML，关闭 JavaScript 也能阅读和切换语言。主页不依赖远程字体、统计服务或 CDN。

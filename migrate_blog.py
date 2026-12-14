@@ -13,6 +13,9 @@ LEGACY = '981c293'
 SITE = 'https://zuni-w.github.io'
 BLOG = '/ctf/'
 MENU = [('/', '学术主页 ↗'), (BLOG, 'CTF'), (f'{BLOG}archives/', '归档'), (f'{BLOG}about/', '关于')]
+# The site's tab icon is the maintainer's avatar, on the blog's pages as on the academic ones.
+ICONS = ('<link rel="icon" type="image/png" sizes="32x32" href="/assets/avatar-32.png">'
+         '<link rel="icon" type="image/png" sizes="64x64" href="/assets/avatar-64.png">')
 
 
 def git(*args):
@@ -51,7 +54,7 @@ def adapt(text, home=False, root=False, menu=None):
     if root:
         # The 404 page stands for the whole site, so its button leads to the site's own first page.
         text = re.sub(r"(id='back' href=)([\"'])" + re.escape(BLOG) + r'\2', lambda m: m[1] + m[2] + '/' + m[2], text)
-    text = text.replace('</head>', '<link rel="stylesheet" href="/assets/blog.css">\n</head>')
+    text = text.replace('</head>', '<link rel="stylesheet" href="/assets/blog.css">\n' + ICONS + '\n</head>')
     return text
 
 
