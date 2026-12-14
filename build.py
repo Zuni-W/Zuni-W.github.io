@@ -117,6 +117,7 @@ def build(lang):
   <div class="timeline">
     <article><time>{t('2024 — 至今','2024 — Present')}</time><div><h4>{t('山东大学 · 网络空间安全','Shandong University · Cyberspace Security')}</h4><p>{t('硕博连读，2026 年进入博士阶段 · 导师：王美琴教授','Integrated Master’s–PhD; doctoral stage since 2026 · Advisor: Prof. Meiqin Wang')}</p></div></article>
     <article><time>2020 — 2024</time><div><h4>{t('山东大学 · 信息安全','Shandong University · Information Security')}</h4><p>{t('本科','Bachelor’s degree')}</p></div></article>
+    <article><time>{t('2025 年10月加入','Since October 2025')}</time><div><h4>{t('华为难题揭榜“火花奖”项目（鞠雷教授主持）','Huawei Spark Award challenge project (led by Prof. Lei Ju)')}</h4><p>{t('参与第 110 期华为难题攻关，负责标准密码算法的 NPU 实现：提供首个高性能密码学原型；面向交付指标，探索了将部分加解密计算映射到不同特殊运算单元的实现方式。','Worked on Huawei challenge No. 110, implementing standard cryptographic algorithms on the NPU: delivered the first high-performance cryptographic prototype and, towards the delivery targets, explored mapping parts of the cipher onto different special-purpose computing units.')}</p></div></article>
     <article><time>2022 — 2023</time><div><h4>{t('华为技术有限公司','Huawei Technologies')}</h4><p>{t('硬件安全实习 · 密码引擎、Titan-M 逆向与 BIOS 模拟','Hardware security intern · Cryptographic engines, Titan-M reverse engineering and BIOS simulation')}</p></div></article>
   </div>
   <h3 class="subheading">{t('荣誉与组织经历','Honors & leadership')}</h3>
